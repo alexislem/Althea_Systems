@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123b3a">
+    <meta name="description" content="Recherchez par produit, prix et catégorie.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>
+      Recherche - Althéa Systems
+    </title>
+      <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu" data-i18n="evitement">
+      Aller au contenu
+    </a>
+    <header class="entete">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="Althéa Systems, accueil" data-i18n-alt="logo" width="180" height="48">
+      </a>
+      <a class="panier" href="panier.html">
+        <span data-i18n="panier">Panier</span>
+        <span class="visuellement-cache">(0 article)</span>
+      </a>
+      <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal" data-i18n="menu">
+        Menu
+      </button>
+      <form class="recherche" role="search" action="recherche.html" method="get">
+        <label for="q" data-i18n="recherche-label">
+          Rechercher un produit
+        </label>
+        <input id="q" name="q" type="search">
+        <button type="submit" data-i18n="recherche-bouton">
+          Rechercher
+        </button>
+      </form>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal" data-i18n-label="menu-principal">
+        <ul class="liste-reset">
+          <li>
+            <a href="index.html" data-i18n="nav-accueil">
+              Accueil
+            </a>
+          </li>
+          <li>
+            <a href="catalogue.html" data-i18n="nav-catalogue">
+              Catalogue
+            </a>
+          </li>
+          <li>
+            <a href="categorie.html" data-i18n="nav-diagnostic">
+              Diagnostic
+            </a>
+          </li>
+          <li>
+            <a href="index.html#cgu" data-i18n="nav-cgu">
+              CGU
+            </a>
+          </li>
+          <li>
+            <a href="index.html#mentions" data-i18n="nav-mentions">
+              Mentions légales
+            </a>
+          </li>
+          <li>
+            <a href="index.html#contact" data-i18n="nav-contact">
+              Contact
+            </a>
+          </li>
+          <li>
+            <a href="index.html#presentation" data-i18n="nav-apropos">
+              À propos d’Althéa Systems
+            </a>
+          </li>
+          <li>
+            <a href="connexion.html" data-i18n="nav-connexion">
+              Se connecter
+            </a>
+          </li>
+          <li>
+            <a href="inscription.html" data-i18n="nav-inscription">
+              S’inscrire
+            </a>
+          </li>
+        </ul>
+        <nav class="langues" aria-label="Choisir une langue" data-i18n-label="choisir-langue">
+          <ul class="liste-reset">
+            <li><a href="?lang=fr" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+            <li><a href="?lang=en" lang="en" hreflang="en">English</a></li>
+            <li><a href="?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+          </ul>
+        </nav>
+      </nav>
+    </header>
+    <main id="contenu" class="page">
+      <h1>
+        Rechercher un produit
+      </h1>
+      <div class="recherche-avancee">
+        <form class="facettes" action="recherche.html" method="get">
+          <p>
+            <label for="titre">Titre du produit</label>
+            <input id="titre" name="titre" type="search">
+          </p>
+          <p>
+            <label for="description">Description</label>
+            <input id="description" name="description" type="search">
+          </p>
+          <p>
+            <label for="caracteristique">Caractéristique</label>
+            <input id="caracteristique" name="caracteristique" type="search">
+          </p>
+          <fieldset>
+            <legend>Prix en euros</legend>
+            <p><label for="prixMin">Minimum</label><input id="prixMin" name="prixMin" type="number" min="0"></p>
+            <p><label for="prixMax">Maximum</label><input id="prixMax" name="prixMax" type="number" min="0"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Catégories</legend>
+            <p><input id="cat-diagnostic" name="categorie[]" value="diagnostic" type="checkbox"><label for="cat-diagnostic">Diagnostic</label></p>
+            <p><input id="cat-soins" name="categorie[]" value="soins" type="checkbox"><label for="cat-soins">Soins</label></p>
+            <p><input id="cat-mobilier" name="categorie[]" value="mobilier" type="checkbox"><label for="cat-mobilier">Mobilier</label></p>
+            <p><input id="cat-consommables" name="categorie[]" value="consommables" type="checkbox"><label for="cat-consommables">Consommables</label></p>
+          </fieldset>
+          <p>
+            <input id="disponible" name="disponible" value="oui" type="checkbox">
+            <label for="disponible">Disponibles seulement</label>
+          </p>
+          <p>
+            <label for="tri">Trier par</label>
+            <select id="tri" name="tri">
+              <option value="pertinence">Pertinence</option>
+              <option value="prix">Prix</option>
+              <option value="nouveaute">Nouveauté</option>
+              <option value="disponibilite">Disponibilité</option>
+            </select>
+          </p>
+          <p>
+            <label for="ordre">Ordre</label>
+            <select id="ordre" name="ordre">
+              <option value="asc">Croissant</option>
+              <option value="desc">Décroissant</option>
+            </select>
+          </p>
+          <button class="btn" type="submit">Rechercher</button>
+        </form>
+        <section class="resultats">
+          <h2 id="titre-resultats">Résultats</h2>
+          <p id="aucun-resultat" hidden>Aucun produit ne correspond à votre recherche.</p>
+          <p id="message-recherche" aria-live="polite"></p>
+          <ul id="resultats-produits" class="produits liste-reset"></ul>
+          <nav class="pagination" aria-label="Pages de résultats" data-i18n-label="pagination">
+            <ul class="liste-reset">
+              <li><a href="recherche.html?page=1" aria-current="page"><span class="visuellement-cache" data-i18n="page">Page </span>1</a></li>
+              <li><a href="recherche.html?page=2"><span class="visuellement-cache" data-i18n="page">Page </span>2</a></li>
+              <li><a href="recherche.html?page=3"><span class="visuellement-cache" data-i18n="page">Page </span>3</a></li>
+              <li><a href="recherche.html?page=2">Suivant</a></li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <footer class="pied page">
+      <nav aria-label="Informations légales" data-i18n-label="pied-legal">
+        <ul class="liste-reset">
+          <li>
+            <a href="index.html#cgu" data-i18n="nav-cgu">
+              CGU
+            </a>
+          </li>
+          <li>
+            <a href="index.html#mentions" data-i18n="nav-mentions">
+              Mentions légales
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <nav id="contact" aria-label="Contact" data-i18n-label="pied-contact">
+        <ul class="liste-reset">
+          <li>
+            <a href="index.html#contact" data-i18n="nav-contact">
+              Nous contacter
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <nav aria-label="Réseaux sociaux" data-i18n-label="pied-reseaux">
+        <ul class="liste-reset">
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <span class="visuellement-cache" data-i18n="nouvel-onglet">
+                (nouvel onglet)
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+              Instagram
+              <span class="visuellement-cache" data-i18n="nouvel-onglet">
+                (nouvel onglet)
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <p>
+        © 2026 Althéa Systems
+      </p>
+    </footer>
+  </body>
+</html>
