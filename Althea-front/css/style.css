@@ -1741,3 +1741,70 @@ main > h1 {
   font-size: 1.25rem;
   font-weight: bold;
 }
+
+/* Indicateur de chargement du catalogue */
+.etat-chargement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  margin: var(--espace);
+  padding: var(--espace);
+
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+  border-radius: var(--arrondi);
+}
+
+/* Rond de chargement */
+.etat-chargement-rond {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+
+  border: 3px solid var(--couleur-texte-discret);
+  border-top-color: var(--couleur-primaire);
+  border-radius: 50%;
+}
+
+/* Animation uniquement si elle est autorisée */
+@media (prefers-reduced-motion: no-preference) {
+  .etat-chargement-rond {
+    animation: rotation-chargement 0.8s linear infinite;
+  }
+}
+
+@keyframes rotation-chargement {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Message d'erreur du chargement */
+.alerte-site {
+  display: grid;
+  gap: 1rem;
+
+  margin-block: var(--espace);
+  padding: var(--espace);
+
+  border: 2px solid var(--couleur-alerte);
+  border-radius: var(--arrondi);
+
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+}
+
+/* Bouton Réessayer */
+.alerte-site button {
+  justify-self: start;
+  min-height: 44px;
+}
+
+/* Conserve le focus sur les éléments interactifs */
+.alerte-site button:focus-visible {
+  outline: 3px solid var(--couleur-primaire);
+  outline-offset: 3px;
+}
