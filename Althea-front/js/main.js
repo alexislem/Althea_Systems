@@ -90,15 +90,26 @@ try {
 /* Initialise le site lorsque le catalogue est disponible */
 if (catalogueCharge) {
 
-  /* Initialise la fiche produit */
-  initialiserFiche();
 
-  /* Charge les avis uniquement si la fiche est valide */
-  const fiche = document.querySelector("article.fiche");
+/* Initialise la fiche produit */
+initialiserFiche();
 
-  if (!fiche || trouverProduit(fiche.dataset.id)) {
+/* Charge les avis uniquement pour un produit existant */
+const fiche = document.querySelector("article.fiche");
+
+if (fiche) {
+
+  const parametres = new URLSearchParams(
+    window.location.search
+  );
+
+  const id = parametres.get("id") || fiche.dataset.id;
+
+  if (trouverProduit(id)) {
     chargerAvis();
   }
+}
+
 
   /* Initialise la recherche */
   initialiserRecherche();

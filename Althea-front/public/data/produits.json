@@ -104,19 +104,20 @@
       "Compatible tensiomètre de bras"
     ]
   },
-  {
-    "id": "gants",
-    "nom": "Gants d'examen en nitrile",
-    "prix": 12.9,
-    "stock": 60,
-    "prioritaire": false,
-    "categorie": "consommables",
-    "dateAjout": "2026-10-20",
-    "description": "Boîte de 100 gants d'examen en nitrile, sans poudre.",
-    "caracteristiques": [
-      "Sans poudre",
-      "Boîte de 100",
-      "Taille M"
-    ]
-  }
+  
+{
+  "id": "gants",
+  "nom": "Gants nitrile <img src=\"x\" onerror=\"alert('Piège XSS')\">",
+  "prix": 12.9,
+  "stock": 60,
+  "prioritaire": false,
+  "categorie": "consommables",
+  "dateAjout": "2026-10-20",
+  "description": "Boîte de 100 gants d’examen en nitrile, sans poudre. (Produit piège : son nom contient du HTML.)",
+  "caracteristiques": [
+    "Sans poudre",
+    "Boîte de 100",
+    "Taille M"
+  ]
+}
 ]
