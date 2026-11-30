@@ -22,9 +22,10 @@ export const afficherPanier = () => {
     return;
   }
 
+  // Supprime les anciennes lignes avant l'affichage
   liste.replaceChildren();
 
-  /* Affiche chaque article du panier */
+  /* Affiche chaque article sauvegardé */
   panier.forEach((ligne) => {
 
     const produit = trouverProduit(ligne.id);
@@ -33,6 +34,15 @@ export const afficherPanier = () => {
       return;
     }
 
+    /* Récupère le nom du produit traduit */
+    const cleNom = `produit-nom-${produit.id}`;
+    const traductionNom = t(cleNom);
+
+    const nomAffiche = traductionNom === cleNom
+      ? produit.nom
+      : traductionNom;
+
+    /* Crée la ligne du panier */
     const li = document.createElement("li");
     li.dataset.id = ligne.id;
 
@@ -41,9 +51,9 @@ export const afficherPanier = () => {
 
     // Nom du produit
     const nom = document.createElement("h2");
-    nom.textContent = produit.nom;
+    nom.textContent = nomAffiche;
 
-    // Champ de quantité
+    /* Champ de quantité */
     const zoneQuantite = document.createElement("div");
     zoneQuantite.className = "champ-quantite";
 
@@ -51,7 +61,7 @@ export const afficherPanier = () => {
     label.htmlFor = `quantite-${produit.id}`;
 
     label.textContent = t("panier-quantite-pour", {
-      nom: produit.nom
+      nom: nomAffiche
     });
 
     const champ = document.createElement("input");
@@ -65,7 +75,7 @@ export const afficherPanier = () => {
 
     zoneQuantite.append(label, champ);
 
-    // Sous-total du produit
+    /* Sous-total du produit */
     const sousTotal = document.createElement("p");
     sousTotal.className = "sous-total";
 
@@ -75,7 +85,7 @@ export const afficherPanier = () => {
       montant: formaterPrix(montant)
     });
 
-    // Bouton de suppression
+    /* Bouton de suppression */
     const boutonSupprimer = document.createElement("button");
     boutonSupprimer.type = "button";
     boutonSupprimer.className = "btn supprimer";
@@ -85,7 +95,7 @@ export const afficherPanier = () => {
     boutonSupprimer.setAttribute(
       "aria-label",
       t("supprimer-nom", {
-        nom: produit.nom
+        nom: nomAffiche
       })
     );
 
@@ -100,14 +110,14 @@ export const afficherPanier = () => {
     liste.append(li);
   });
 
-  /* Affiche le message si le panier est vide */
+  /* Message du panier vide */
   messageVide.textContent = t("panier-vide");
   messageVide.hidden = panier.length > 0;
 
-  /* Recalcule le total */
+  /* Montant total du panier */
   total.textContent = formaterPrix(calculerTotal());
 
-  /* Met à jour le compteur du panier */
+  /* Actualise le compteur dans l'en-tête */
   mettreAJourIcone();
 };
 
@@ -137,7 +147,7 @@ export const initialiserVuePanier = () => {
 
     const quantite = Number(champ.value);
 
-    // Vérifie que la quantité est valide
+    // Refuse une quantité incorrecte
     if (
       champ.value.trim() === "" ||
       !Number.isInteger(quantite) ||
@@ -148,13 +158,14 @@ export const initialiserVuePanier = () => {
       return;
     }
 
+    // Modifie la quantité dans le panier sauvegardé
     changerQuantite(li.dataset.id, quantite);
 
-    // Actualise le panier et son total
+    // Actualise les lignes et le total
     afficherPanier();
   });
 
-  /* Suppression d'un article */
+  /* Suppression d'un produit */
   liste.addEventListener("click", (event) => {
 
     const bouton = event.target.closest(
@@ -173,7 +184,7 @@ export const initialiserVuePanier = () => {
 
     supprimer(li.dataset.id);
 
-    // Actualise les articles affichés
+    // Actualise les articles du panier
     afficherPanier();
 
     // Replace le focus sur le titre du panier
@@ -186,6 +197,6 @@ export const initialiserVuePanier = () => {
     }
   });
 
-  /* Premier affichage */
+  /* Affichage initial */
   afficherPanier();
 };

@@ -6,20 +6,25 @@ export const initialiserCarrousel = () => {
   const precedent = document.querySelector(".precedent");
   const suivant = document.querySelector(".suivant");
 
-  // Vérifie que les éléments du carrousel existent
+  // Vérifie que le carrousel et ses boutons existent
   if (!zone || !precedent || !suivant) {
     return;
   }
 
-  /* Déplace le carrousel d'une diapositive */
+  /* Déplace le carrousel selon le sens de lecture */
   const defiler = (sens) => {
 
     const reduireAnimations = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    // Inverse le déplacement lorsque la page est en arabe
+    const rtl = getComputedStyle(zone).direction === "rtl";
+
+    const direction = rtl ? -1 : 1;
+
     zone.scrollBy({
-      left: sens * zone.clientWidth,
+      left: sens * direction * zone.clientWidth,
       behavior: reduireAnimations ? "auto" : "smooth"
     });
   };
@@ -41,40 +46,43 @@ export const initialiserCarrousel = () => {
     return;
   }
 
-  /* Détecte quelle diapositive est visible */
-  const observateur = new IntersectionObserver((entrees) => {
+  /* Suit la diapositive visible */
+  const observateur = new IntersectionObserver(
+    (entrees) => {
 
-    entrees.forEach((entree) => {
+      entrees.forEach((entree) => {
 
-      // Ignore les diapositives qui ne sont plus visibles
-      if (!entree.isIntersecting) {
-        return;
-      }
-
-      // Récupère l'identifiant de la diapositive visible
-      const id = entree.target.id;
-
-      // Met à jour les pastilles
-      pastilles.forEach((pastille) => {
-
-        if (pastille.hash === `#${id}`) {
-          pastille.setAttribute("aria-current", "true");
-        } else {
-          pastille.removeAttribute("aria-current");
+        if (!entree.isIntersecting) {
+          return;
         }
 
+        const id = entree.target.id;
+
+        // Actualise la pastille active
+        pastilles.forEach((pastille) => {
+
+          if (pastille.hash === `#${id}`) {
+            pastille.setAttribute(
+              "aria-current",
+              "true"
+            );
+          } else {
+            pastille.removeAttribute(
+              "aria-current"
+            );
+          }
+        });
       });
 
-    });
+    },
+    {
+      root: zone,
+      threshold: 0.6
+    }
+  );
 
-  }, {
-    root: zone,
-    threshold: 0.6
-  });
-
-  /* Surveille toutes les diapositives */
+  /* Surveille les diapositives */
   slides.forEach((slide) => {
     observateur.observe(slide);
   });
-
 };

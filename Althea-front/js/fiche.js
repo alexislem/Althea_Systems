@@ -96,6 +96,25 @@ export const initialiserFiche = () => {
     return;
   }
 
+
+/* Récupère le nom traduit du produit */
+const cleNom = `produit-nom-${produit.id}`;
+const traductionNom = t(cleNom);
+
+const nomAffiche = traductionNom === cleNom
+  ? produit.nom
+  : traductionNom;
+
+/* Récupère la description traduite du produit */
+const cleDescription = `produit-desc-${produit.id}`;
+const traductionDescription = t(cleDescription);
+
+const descriptionAffichee =
+  traductionDescription === cleDescription
+    ? produit.description
+    : traductionDescription;
+
+
   /* Synchronise l'identifiant du produit */
   fiche.dataset.id = produit.id;
 
@@ -105,10 +124,21 @@ export const initialiserFiche = () => {
   );
 
   if (titreProduit) {
-    titreProduit.textContent = produit.nom;
+    titreProduit.textContent = nomAffiche;
   }
 
-  document.title = `${produit.nom} - Althea Systems`;
+  document.title = `${nomAffiche} - Althea Systems`;
+
+
+/* Met à jour la description dans la bonne langue */
+const descriptionProduit = fiche.querySelector(
+  ".fiche-description > .description"
+);
+
+if (descriptionProduit) {
+  descriptionProduit.textContent = descriptionAffichee;
+}
+
 
   /* Met à jour le prix */
   const zonePrix = fiche.querySelector(".prix-fiche");
@@ -131,7 +161,7 @@ export const initialiserFiche = () => {
 
   if (lienAriane) {
 
-    lienAriane.textContent = produit.nom;
+    lienAriane.textContent = nomAffiche;
 
     lienAriane.href =
       `produit.html?id=${encodeURIComponent(produit.id)}`;
@@ -224,9 +254,9 @@ export const initialiserFiche = () => {
 
     /* Confirme l'ajout du produit */
     message.textContent = t("achat-ok", {
-      quantite,
-      nom: produit.nom
-    });
+  quantite,
+  nom: nomAffiche
+});
 
     /* Actualise le compteur du panier */
     mettreAJourIcone();

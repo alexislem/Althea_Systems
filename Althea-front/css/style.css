@@ -53,15 +53,16 @@ main {
   outline-offset: 3px;
 }
 
-/* Lien d'évitement */
+/* Lien d'évitement adapté au sens de lecture */
 .evitement {
   position: absolute;
   top: -100px;
-  left: var(--espace);
+  inset-inline-start: var(--espace);
   background: var(--couleur-surface);
   padding: var(--espace);
   z-index: 10;
 }
+
 
 .evitement:focus {
   top: var(--espace);
@@ -127,24 +128,25 @@ main {
   width: auto;
 }
 
-/* Panier */
+/* Panier avec un espacement adapté au sens de lecture */
 .panier {
   position: relative;
   display: inline-block;
-  margin-right: var(--espace);
+  margin-inline-end: var(--espace);
 }
 
-/* Petit point rouge du panier */
+/* Indicateur du panier adapté au sens de lecture */
 .panier::after {
   content: "";
   position: absolute;
   top: 8px;
-  right: -12px;
+  inset-inline-end: -12px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background-color: var(--couleur-alerte);
 }
+
 
 /* Bouton Menu */
 .menu-bouton {
@@ -1014,10 +1016,10 @@ main,
   background-color: var(--couleur-surface);
 }
 
-/* Titre du tableau */
+/* Titre du tableau adapté au sens de lecture */
 .formats caption {
   padding: 0.75rem;
-  text-align: left;
+  text-align: start;
   font-weight: bold;
 }
 
