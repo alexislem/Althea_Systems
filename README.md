@@ -6,15 +6,17 @@ Maquette pédagogique de vente de matériel médical, développée en HTML, CSS 
 
 ## Lancer le projet
 
-Depuis la racine du projet, avec Python installé :
+Depuis la racine du projet, avec Node.js et npm installés :
 
 ```bash
-python -m http.server 8000
+npm ci
+npm run dev
 ```
 
-Ouvrir `http://localhost:8000/index.html`. Les modules et `fetch` nécessitent HTTP ; le double-clic sur les fichiers ne suffit pas.
-Un serveur sans injection de script évite les avertissements CSP du rechargement automatique de Live Server.
-La CSP n’a pas à être affaiblie pour le serveur de développement.
+Ouvrir l’adresse locale affichée par Vite. Ajouter `?tests` à la page catégorie pour lancer les tests dans la console en développement.
+`npm run build` génère la version de production dans `dist/`. `npm run preview` sert cette version en local.
+
+Le parcours de démonstration du Jour 4 est décrit dans [docs/demo.md](docs/demo.md).
 
 ## Pages
 
