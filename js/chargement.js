@@ -30,5 +30,6 @@ export const montrerErreurDonnees = (erreur, zone = document.querySelector("main
   bouton.textContent = MESSAGES.reessayer;
   bouton.addEventListener("click", () => location.reload());
   alerte.append(texte, bouton);
-  zone.replaceChildren(alerte);
+  zone.querySelector(".alerte-site")?.remove();
+  zone.prepend(alerte);
 };

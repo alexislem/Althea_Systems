@@ -24,6 +24,9 @@ export const initialiserFiche = () => {
     fiche.querySelector(".fiche-images").hidden = true;
     fiche.querySelector(".fiche-description").hidden = true;
     const sectionAvis = document.querySelector(".avis");
+    const etatAvis = document.querySelector("#etat-avis");
+    if (etatAvis) etatAvis.textContent = "Aucun avis : produit introuvable.";
+    document.querySelector("#liste-avis")?.replaceChildren();
     if (sectionAvis) sectionAvis.hidden = true;
     return null;
   }
@@ -41,7 +44,7 @@ export const initialiserFiche = () => {
   champ.max = "10";
   bouton.textContent = produit.stock === 0 ? "En rupture de stock" : "Ajouter au panier";
 
-  if (produit.id !== "tensiometre") {
+  {
     const galerie = fiche.querySelector(".galerie");
     const li = document.createElement("li");
     const image = document.createElement("img");

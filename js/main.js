@@ -58,7 +58,7 @@ const demarrer = async () => {
   }
 
   const top = document.querySelector(".top-produits > ul");
-  if (top) afficherCatalogue(top, trierCatalogue(produits.filter((p) => p.id !== "gants-test")));
+  if (top) afficherCatalogue(top, trierCatalogue(produits.filter((p) => p.id !== "gants")));
   const similaires = document.querySelector(".similaires > ul");
   if (similaires) afficherCatalogue(similaires, trierCatalogue(produits.filter((p) => p.id !== idFiche)).slice(0, 6));
 

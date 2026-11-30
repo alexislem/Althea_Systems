@@ -67,4 +67,4 @@ export const chargerProduits = async () => {
   produits.splice(0, produits.length, ...valides);
 };
 
-export const trouverProduit = (id) => produits.find((produit) => produit.id === (id === "tensiometre" ? "tensiometre-bras" : id));
+export const trouverProduit = (id) => produits.find((produit) => produit.id === id);
