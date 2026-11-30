@@ -1,5 +1,6 @@
 
 import { formaterPrix } from "./outils.js";
+import { t } from "./langue.js";
 
 /* Crée une carte HTML à partir des données d'un produit */
 export const creerCarte = (produit) => {
@@ -44,9 +45,9 @@ export const creerCarte = (produit) => {
 
   if (stock === 0) {
     paragrapheStock.classList.add("stock-rupture");
-    paragrapheStock.textContent = "En rupture de stock";
+    paragrapheStock.textContent = t("rupture");
   } else {
-    paragrapheStock.textContent = "En stock";
+    paragrapheStock.textContent = t("en-stock");
   }
 
   // Bouton d'ajout au panier
@@ -56,10 +57,10 @@ export const creerCarte = (produit) => {
   bouton.dataset.id = id;
 
   if (stock === 0) {
-    bouton.textContent = "Indisponible";
+    bouton.textContent = t("indisponible");
     bouton.disabled = true;
   } else {
-    bouton.textContent = "Ajouter au panier";
+    bouton.textContent = t("ajouter-panier");
   }
 
   article.append(

@@ -5,6 +5,7 @@ import { trierCatalogue } from "./tri.js";
 import { attendre } from "./outils.js";
 import { ajouter } from "./panier.js";
 import { mettreAJourIcone } from "./icone-panier.js";
+import { t, tn } from "./langue.js";
 
 /* Catégories autorisées */
 const CATEGORIES = [

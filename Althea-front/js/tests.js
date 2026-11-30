@@ -309,18 +309,20 @@ const verifierStockage = () => {
 
   const essais = [
 
-    // Test 1 : prix décimal
-    [
-      "Formatage du prix 89.9",
-      formaterPrix(89.9) === "89,90 €"
-    ],
+   
+// Test 1 : prix décimal en français
+[
+  "Formatage du prix 89.9",
+  formaterPrix(89.9, "fr-FR").replace(/\s/g, " ") ===
+    "89,90 €"
+],
 
-    // Test 2 : prix entier
-    [
-      "Formatage du prix 24",
-      formaterPrix(24) === "24,00 €"
-    ],
-
+// Test 2 : prix entier en français
+[
+  "Formatage du prix 24",
+  formaterPrix(24, "fr-FR").replace(/\s/g, " ") ===
+    "24,00 €"
+],
     // Test 3 : produits épuisés à la fin
     [
       "Produits épuisés à la fin",

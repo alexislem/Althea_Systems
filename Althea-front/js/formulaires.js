@@ -1,3 +1,4 @@
+
 import {
   verifierInscription,
   verifierConnexion,
@@ -5,7 +6,7 @@ import {
   REGLES_MDP
 } from "./validation.js";
 
-import { MESSAGES } from "./messages.js";
+import { t, tn } from "./langue.js";
 
 /* Champs du formulaire d'inscription */
 const CHAMPS_INSCRIPTION = [
@@ -37,7 +38,7 @@ export const lire = (formulaire) => {
   };
 };
 
-/* Transforme un code d'erreur en message compréhensible */
+/* Transforme un code d'erreur en message traduit */
 const texteErreur = (code, valeur = "") => {
 
   if (code === "erreur-mdp") {
@@ -45,16 +46,15 @@ const texteErreur = (code, valeur = "") => {
     const manquantes = reglesManquantes(valeur);
 
     const descriptions = manquantes.map(
-      (cle) => MESSAGES[cle]
+      (cle) => t(cle)
     );
 
-    return MESSAGES["erreur-mdp"].replace(
-      "{manque}",
-      descriptions.join(", ")
-    );
+    return t("erreur-mdp", {
+      manque: descriptions.join(", ")
+    });
   }
 
-  return MESSAGES[code] || MESSAGES["erreur-requis"];
+  return t(code || "erreur-requis");
 };
 
 /* Marque ou réinitialise un champ */
@@ -83,12 +83,14 @@ export const marquer = (champ, codeErreur) => {
 
   // Champ correct : retire l'indication d'erreur
   if (!codeErreur) {
+
     champ.removeAttribute("aria-invalid");
     message.textContent = "";
+
     return;
   }
 
-  // Champ incorrect : affiche le message
+  // Champ incorrect : affiche le message traduit
   champ.setAttribute("aria-invalid", "true");
 
   message.textContent = texteErreur(
@@ -108,31 +110,28 @@ export const resumer = (formulaire, erreurs) => {
     return;
   }
 
-  // Vide l'ancien résumé
+  // Efface le résumé précédent
   resume.replaceChildren();
 
   const entrees = Object.entries(erreurs);
 
+  // Aucune erreur : masque le résumé
   if (entrees.length === 0) {
+
     resume.hidden = true;
     return;
   }
 
   const nombre = entrees.length;
 
-  const cleResume = nombre === 1
-    ? "resume.one"
-    : "resume.other";
-
+  // Traduit le nombre de champs incorrects
   const introduction = document.createElement("p");
 
-  introduction.textContent = MESSAGES[cleResume].replace(
-    "{n}",
-    String(nombre)
-  );
+  introduction.textContent = tn("resume", nombre);
 
   const liste = document.createElement("ul");
 
+  /* Crée un lien pour chaque champ incorrect */
   entrees.forEach(([nom, codeErreur]) => {
 
     const champ = formulaire.elements.namedItem(nom);
@@ -149,7 +148,10 @@ export const resumer = (formulaire, erreurs) => {
     const libelle = label
       ? label.textContent
           .replace(/\s+/g, " ")
-          .replace(/\s*\(obligatoire\)/i, "")
+          .replace(
+            /\s*\((?:obligatoire|required|مطلوب|مطلوبة)\)/gi,
+            ""
+          )
           .trim()
       : nom;
 
@@ -158,11 +160,13 @@ export const resumer = (formulaire, erreurs) => {
 
     lien.href = `#${champ.id}`;
 
+    // Utilise textContent pour éviter les injections HTML
     lien.textContent =
       `${libelle} : ${texteErreur(codeErreur, champ.value)}`;
 
-    // Place le focus directement sur le champ concerné
+    // Place le focus sur le champ concerné
     lien.addEventListener("click", (event) => {
+
       event.preventDefault();
       champ.focus();
     });
@@ -178,7 +182,6 @@ export const resumer = (formulaire, erreurs) => {
   resume.focus();
 };
 
-
 /* Suit les cinq règles du mot de passe pendant la saisie */
 export const suivreRegles = (champ) => {
 
@@ -186,14 +189,13 @@ export const suivreRegles = (champ) => {
     return;
   }
 
-  // Récupère la liste des règles
   const liste = document.querySelector("#regles-mdp");
 
   if (!liste) {
     return;
   }
 
-  // Vérifie chaque règle du mot de passe
+  /* Vérifie chaque règle du mot de passe */
   REGLES_MDP.forEach((regle) => {
 
     const element = liste.querySelector(
@@ -216,21 +218,22 @@ export const suivreRegles = (champ) => {
     );
 
     if (texteAccessible) {
-      texteAccessible.textContent = respectee
-        ? "fait"
-        : "manquant";
-    }
 
+      texteAccessible.textContent = respectee
+        ? t("regle-ok")
+        : t("regle-manque");
+    }
   });
 };
 
-/* Initialise la validation du formulaire d'inscription */
+/* Initialise le formulaire d'inscription */
 export const initialiserInscription = () => {
 
   const formulaire = document.querySelector(
     'form.formulaire[action="inscription.html"]'
   );
 
+  // Ne fait rien sur les autres pages
   if (!formulaire) {
     return;
   }
@@ -238,52 +241,54 @@ export const initialiserInscription = () => {
   // Désactive les bulles de validation natives
   formulaire.noValidate = true;
 
+  /* Récupère le champ du mot de passe */
+  const champMotDePasse = formulaire.elements.namedItem(
+    "motDePasse"
+  );
 
-/* Récupère le champ du mot de passe */
-const champMotDePasse = formulaire.elements.namedItem(
-  "motDePasse"
-);
+  if (champMotDePasse) {
 
-if (champMotDePasse) {
+    // Vérifie les règles à chaque frappe
+    champMotDePasse.addEventListener("input", () => {
+      suivreRegles(champMotDePasse);
+    });
 
-  // Vérifie les règles après chaque modification
-  champMotDePasse.addEventListener("input", () => {
+    // Initialise les règles au chargement
     suivreRegles(champMotDePasse);
-  });
+  }
 
-  // Initialise l'affichage des règles au chargement
-  suivreRegles(champMotDePasse);
-}
-
-
+  // Récupère le message de confirmation
   const etat = formulaire.querySelector(
     "#etat-inscription"
   );
 
-  // Réinitialise les anciens messages
+  /* Réinitialise les anciens messages */
   CHAMPS_INSCRIPTION.forEach((nom) => {
+
     const champ = formulaire.elements.namedItem(nom);
+
     marquer(champ, null);
   });
 
   /* Vérifie les données lors de l'envoi */
   formulaire.addEventListener("submit", (event) => {
 
+    // Empêche l'envoi réel du formulaire
     event.preventDefault();
 
-    // Efface le message de confirmation précédent
+    // Efface l'ancienne confirmation
     if (etat) {
       etat.hidden = true;
       etat.textContent = "";
     }
 
-    // Lit les valeurs saisies
+    // Lit les informations saisies
     const donnees = lire(formulaire);
 
-    // Applique les règles de l'étape 8
+    // Applique les règles de validation
     const erreurs = verifierInscription(donnees);
 
-    // Affiche les erreurs à côté des champs concernés
+    /* Affiche les erreurs à côté des champs */
     CHAMPS_INSCRIPTION.forEach((nom) => {
 
       const champ = formulaire.elements.namedItem(nom);
@@ -291,20 +296,20 @@ if (champMotDePasse) {
       marquer(champ, erreurs[nom] || null);
     });
 
-    // Affiche le résumé et gère le focus
+    // Actualise le résumé des erreurs
     resumer(formulaire, erreurs);
 
-    // Si tout est valide, affiche un message de confirmation
+    /* Affiche une confirmation si tout est valide */
     if (
       Object.keys(erreurs).length === 0 &&
       etat
     ) {
-      etat.textContent = MESSAGES["inscription-ok"];
+
+      etat.textContent = t("inscription-ok");
       etat.hidden = false;
     }
   });
 };
-
 
 /* Simule une réponse du serveur après 600 ms */
 export const simulerServeur = async () => {
@@ -313,23 +318,23 @@ export const simulerServeur = async () => {
     setTimeout(resolve, 600);
   });
 
-  // Aucun serveur d'authentification réel n'est connecté
+  // Aucun serveur d'authentification réel
   return { ok: false };
 };
 
-/* Initialise la validation du formulaire de connexion */
+/* Initialise le formulaire de connexion */
 export const initialiserConnexion = () => {
 
   const formulaire = document.querySelector(
     'form.formulaire[action="connexion.html"]'
   );
 
-  // Ne fait rien si nous ne sommes pas sur la page Connexion
+  // Ne fait rien sur les autres pages
   if (!formulaire) {
     return;
   }
 
-  // Utilise nos messages de validation
+  // Désactive les messages de validation natifs
   formulaire.noValidate = true;
 
   const champEmail = formulaire.elements.namedItem(
@@ -348,20 +353,23 @@ export const initialiserConnexion = () => {
     return;
   }
 
-  // Récupère le lien de récupération du mot de passe
+  /* Récupère le lien Mot de passe oublié */
   const lienOubli = formulaire.querySelector(
     'a[href="#aide-mot-de-passe"]'
   );
 
-  // Message d'échec de connexion accessible
+  /* Crée le message d'échec de connexion */
   const message = document.createElement("p");
+
   message.id = "message-connexion";
   message.className = "message-connexion";
+
   message.setAttribute("role", "alert");
   message.setAttribute("tabindex", "-1");
+
   message.hidden = true;
 
-  // Le lien de récupération vient après le message
+  // Place le message avant le lien ou le bouton
   if (lienOubli) {
     lienOubli.before(message);
   } else {
@@ -370,7 +378,7 @@ export const initialiserConnexion = () => {
 
   let enCours = false;
 
-  /* Vérifie les informations lors de l'envoi */
+  /* Vérifie les données lors de l'envoi */
   formulaire.addEventListener("submit", async (event) => {
 
     event.preventDefault();
@@ -380,47 +388,53 @@ export const initialiserConnexion = () => {
       return;
     }
 
+    // Efface l'ancien message
     message.hidden = true;
     message.textContent = "";
 
     // Lit les informations saisies
     const donnees = lire(formulaire);
 
-    // Vérifie les champs avec les règles existantes
+    // Vérifie les champs
     const erreurs = verifierConnexion(donnees);
 
-    // Affiche ou retire les erreurs des champs
+    // Affiche les éventuelles erreurs
     marquer(champEmail, erreurs.email || null);
     marquer(champMdp, erreurs.motDePasse || null);
 
-    // Affiche le résumé si des champs sont incorrects
+    // Affiche le résumé accessible
     resumer(formulaire, erreurs);
 
+    // Arrête si les informations sont incorrectes
     if (Object.keys(erreurs).length > 0) {
       return;
     }
 
-    // Bloque l'envoi pendant la simulation
+    /* Bloque le bouton pendant la connexion */
     enCours = true;
     bouton.disabled = true;
-    formulaire.setAttribute("aria-busy", "true");
+
+    formulaire.setAttribute(
+      "aria-busy",
+      "true"
+    );
 
     try {
 
+      // Attend la réponse simulée du serveur
       const reponse = await simulerServeur();
 
       if (!reponse.ok) {
 
-        // Ne précise pas quel identifiant est incorrect
-        message.textContent =
-          MESSAGES["connexion-refusee"];
+        // Message volontairement générique et traduit
+        message.textContent = t("connexion-echec");
 
         message.hidden = false;
 
         // Efface le mot de passe après l'échec
         champMdp.value = "";
 
-        // Retire une éventuelle ancienne erreur
+        // Retire l'ancienne erreur du champ
         marquer(champMdp, null);
 
         // Place le focus sur le message
@@ -429,21 +443,26 @@ export const initialiserConnexion = () => {
 
     } catch (erreur) {
 
-      // Même message générique en cas d'échec
-      message.textContent =
-        MESSAGES["connexion-refusee"];
+      // Même message en cas d'erreur technique
+      message.textContent = t("connexion-echec");
 
       message.hidden = false;
+
       champMdp.value = "";
+      marquer(champMdp, null);
+
       message.focus();
 
     } finally {
 
       // Réactive le formulaire
       bouton.disabled = false;
-      formulaire.removeAttribute("aria-busy");
+
+      formulaire.removeAttribute(
+        "aria-busy"
+      );
+
       enCours = false;
     }
   });
 };
-

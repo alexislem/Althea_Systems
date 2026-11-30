@@ -1,5 +1,5 @@
 
-import { MESSAGES } from "./messages.js";
+import { t } from "./langue.js";
 
 /* Affiche l'indicateur pendant le chargement du catalogue */
 export const montrerChargement = (zone) => {
@@ -13,20 +13,20 @@ export const montrerChargement = (zone) => {
   rond.className = "etat-chargement-rond";
   rond.setAttribute("aria-hidden", "true");
 
-  // Texte accessible aux lecteurs d'écran
+  // Texte accessible et traduit
   const texte = document.createElement("span");
-  texte.textContent = MESSAGES.chargement;
+  texte.textContent = t("chargement");
 
   etat.append(rond, texte);
 
-  // Indique que le contenu principal est en cours de chargement
+  // Indique que le contenu principal est en chargement
   const ancienEtat = zone.getAttribute("aria-busy");
   zone.setAttribute("aria-busy", "true");
 
-  // Affiche le message juste avant le contenu principal
+  // Affiche l'indicateur avant le contenu
   zone.before(etat);
 
-  /* Renvoie une fonction permettant d'arrêter le chargement */
+  /* Fonction permettant d'arrêter le chargement */
   return () => {
 
     etat.remove();
@@ -39,10 +39,10 @@ export const montrerChargement = (zone) => {
   };
 };
 
-/* Affiche un message adapté à l'erreur rencontrée */
+/* Affiche un message adapté aux erreurs de chargement */
 export const montrerErreurDonnees = (erreur, zone) => {
 
-  // Seuls les types d'erreurs prévus sont acceptés
+  // Types d'erreurs autorisés
   const typesAutorises = [
     "reseau",
     "absent",
@@ -54,8 +54,8 @@ export const montrerErreurDonnees = (erreur, zone) => {
     ? erreur.type
     : "serveur";
 
-  // Récupère le texte associé à l'erreur
-  const texteErreur = MESSAGES[`donnees-${type}`];
+  // Récupère le message traduit
+  const texteErreur = t(`donnees-${type}`);
 
   // Crée une alerte accessible
   const alerte = document.createElement("div");
@@ -69,7 +69,7 @@ export const montrerErreurDonnees = (erreur, zone) => {
   const bouton = document.createElement("button");
   bouton.type = "button";
   bouton.className = "btn";
-  bouton.textContent = MESSAGES.reessayer;
+  bouton.textContent = t("reessayer");
 
   bouton.addEventListener("click", () => {
     window.location.reload();
@@ -77,7 +77,7 @@ export const montrerErreurDonnees = (erreur, zone) => {
 
   alerte.append(message, bouton);
 
-  // Retire une éventuelle alerte précédente
+  // Retire une éventuelle ancienne alerte
   zone.querySelectorAll(".alerte-site").forEach(
     (ancienneAlerte) => ancienneAlerte.remove()
   );

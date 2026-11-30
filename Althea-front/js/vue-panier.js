@@ -9,34 +9,30 @@ import {
 import { trouverProduit } from "./produits.js";
 import { formaterPrix } from "./outils.js";
 import { mettreAJourIcone } from "./icone-panier.js";
+import { t } from "./langue.js";
 
-/* Redessine le contenu du panier à partir des données */
+/* Affiche le contenu actuel du panier */
 export const afficherPanier = () => {
 
-  // Récupère les éléments de la page Panier
   const liste = document.querySelector("#lignes-panier");
   const messageVide = document.querySelector("#panier-vide");
   const total = document.querySelector("#total");
 
-  // Ne fait rien si la page Panier n'est pas présente
   if (!liste || !messageVide || !total) {
     return;
   }
 
-  // Vide la liste avant de reconstruire son contenu
   liste.replaceChildren();
 
-  /* Parcourt les articles présents dans le panier */
+  /* Affiche chaque article du panier */
   panier.forEach((ligne) => {
 
     const produit = trouverProduit(ligne.id);
 
-    // Ignore un produit inconnu
     if (!produit) {
       return;
     }
 
-    /* Crée une ligne pour le produit */
     const li = document.createElement("li");
     li.dataset.id = ligne.id;
 
@@ -47,13 +43,16 @@ export const afficherPanier = () => {
     const nom = document.createElement("h2");
     nom.textContent = produit.nom;
 
-    /* Crée le champ de quantité */
+    // Champ de quantité
     const zoneQuantite = document.createElement("div");
     zoneQuantite.className = "champ-quantite";
 
     const label = document.createElement("label");
     label.htmlFor = `quantite-${produit.id}`;
-    label.textContent = `Quantité pour ${produit.nom}`;
+
+    label.textContent = t("panier-quantite-pour", {
+      nom: produit.nom
+    });
 
     const champ = document.createElement("input");
     champ.type = "number";
@@ -66,28 +65,30 @@ export const afficherPanier = () => {
 
     zoneQuantite.append(label, champ);
 
-    /* Calcule le sous-total de la ligne */
+    // Sous-total du produit
     const sousTotal = document.createElement("p");
     sousTotal.className = "sous-total";
 
     const montant = produit.prix * ligne.quantite;
 
-    sousTotal.textContent =
-      `Sous-total : ${formaterPrix(montant)}`;
+    sousTotal.textContent = t("sous-total", {
+      montant: formaterPrix(montant)
+    });
 
-    /* Crée le bouton de suppression */
+    // Bouton de suppression
     const boutonSupprimer = document.createElement("button");
     boutonSupprimer.type = "button";
     boutonSupprimer.className = "btn supprimer";
-    boutonSupprimer.textContent = "Supprimer";
 
-    // Précise le produit concerné pour l'accessibilité
+    boutonSupprimer.textContent = t("supprimer");
+
     boutonSupprimer.setAttribute(
       "aria-label",
-      `Supprimer ${produit.nom} du panier`
+      t("supprimer-nom", {
+        nom: produit.nom
+      })
     );
 
-    /* Assemble les éléments du produit */
     article.append(
       nom,
       zoneQuantite,
@@ -100,47 +101,43 @@ export const afficherPanier = () => {
   });
 
   /* Affiche le message si le panier est vide */
+  messageVide.textContent = t("panier-vide");
   messageVide.hidden = panier.length > 0;
 
-  /* Recalcule le montant total */
+  /* Recalcule le total */
   total.textContent = formaterPrix(calculerTotal());
 
-  /* Met à jour le compteur du panier dans l'en-tête */
+  /* Met à jour le compteur du panier */
   mettreAJourIcone();
 };
 
-
-/* Initialise les événements de la page Panier */
+/* Initialise les interactions du panier */
 export const initialiserVuePanier = () => {
 
   const liste = document.querySelector("#lignes-panier");
 
-  // Ne fait rien sur les pages sans panier
   if (!liste) {
     return;
   }
 
-  /* Modifie la quantité d'un article */
+  /* Modification de la quantité */
   liste.addEventListener("change", (event) => {
 
     const champ = event.target;
 
-    // Vérifie que l'événement vient d'un champ de quantité
     if (!champ.matches('input[name="quantite"]')) {
       return;
     }
 
-    // Retrouve la ligne du produit concerné
     const li = champ.closest("li[data-id]");
 
     if (!li) {
       return;
     }
 
-    // Convertit la valeur saisie en nombre
     const quantite = Number(champ.value);
 
-    // Refuse les valeurs incorrectes
+    // Vérifie que la quantité est valide
     if (
       champ.value.trim() === "" ||
       !Number.isInteger(quantite) ||
@@ -151,44 +148,44 @@ export const initialiserVuePanier = () => {
       return;
     }
 
-    // Met à jour la quantité dans les données du panier
     changerQuantite(li.dataset.id, quantite);
 
-    // Reconstruit l'affichage et recalcule le total
+    // Actualise le panier et son total
     afficherPanier();
   });
 
-  /* Supprime un article du panier */
+  /* Suppression d'un article */
   liste.addEventListener("click", (event) => {
 
-    // Vérifie si le bouton Supprimer a été cliqué
-    const bouton = event.target.closest("button.supprimer");
+    const bouton = event.target.closest(
+      "button.supprimer"
+    );
 
     if (!bouton) {
       return;
     }
 
-    // Retrouve l'identifiant du produit
     const li = bouton.closest("li[data-id]");
 
     if (!li) {
       return;
     }
 
-    // Supprime le produit des données du panier
     supprimer(li.dataset.id);
 
-    // Reconstruit l'affichage après la suppression
+    // Actualise les articles affichés
     afficherPanier();
 
-    // Replace le focus sur le titre pour l'accessibilité
-    const titrePanier = document.querySelector("#titre-panier");
+    // Replace le focus sur le titre du panier
+    const titrePanier = document.querySelector(
+      "#titre-panier"
+    );
 
     if (titrePanier) {
       titrePanier.focus();
     }
   });
 
-  // Affiche le panier lors du chargement de la page
+  /* Premier affichage */
   afficherPanier();
 };
