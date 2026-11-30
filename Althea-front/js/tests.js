@@ -2,6 +2,7 @@
 import { formaterPrix } from "./outils.js";
 import { trierCatalogue, trierPar, lireTri } from "./tri.js";
 import { normaliser, filtrerProduits } from "./recherche.js";
+import { creerCarte } from "./catalogue.js";
 
 /* Exécute les tests du catalogue, du tri et de la recherche */
 export const lancerTests = () => {
@@ -59,6 +60,29 @@ export const lancerTests = () => {
     { prixMax: 20 }
   );
 
+  /* Produit piégé utilisé uniquement pour tester la sécurité XSS */
+  const nomPiege =
+    'Gants nitrile <img src="x" onerror="alert(1)">';
+
+  const produitPiege = {
+    id: "gants-nitrile-test-xss",
+    nom: nomPiege,
+    prix: 12.90,
+    stock: 5,
+    prioritaire: false
+  };
+
+  // Génère une carte sans l'ajouter au catalogue réel
+  const cartePiegee = creerCarte(produitPiege);
+
+  const lienPiege = cartePiegee.querySelector("h3 a");
+
+  // Vérifie que la balise HTML reste du texte
+  const xssProtege =
+    lienPiege !== null &&
+    lienPiege.textContent === nomPiege &&
+    lienPiege.querySelector("img") === null;
+
   const essais = [
 
     // Test 1 : prix décimal
@@ -102,7 +126,7 @@ export const lancerTests = () => {
       && catalogueTrie !== donneesTest
     ],
 
-    // Test 7 : tri par prix avec ruptures de stock à la fin
+    // Test 7 : tri par prix avec ruptures à la fin
     [
       "Prix croissant avec épuisés à la fin",
       prixCroissant[0].id === "normal"
@@ -120,7 +144,7 @@ export const lancerTests = () => {
         === catalogueTrie.map((p) => p.id).join(",")
     ],
 
-    // Test 9 : suppression des accents et des majuscules
+    // Test 9 : suppression des accents et majuscules
     [
       "Normalisation du mot StéThoscope",
       normaliser(" StéThoscope ") === "stethoscope"
@@ -136,6 +160,12 @@ export const lancerTests = () => {
       && !resultatsPrixMax.some(
         (p) => p.id === "prioritaire"
       )
+    ],
+
+    // Test 11 : protection contre les injections XSS
+    [
+      "Protection XSS du nom du produit",
+      xssProtege
     ]
 
   ];
