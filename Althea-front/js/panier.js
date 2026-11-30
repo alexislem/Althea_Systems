@@ -80,8 +80,9 @@ const charger = () => {
   }
 };
 
-/* Initialise le panier avec les données sauvegardées */
-export const panier = charger();
+/* Initialise un panier vide avant le chargement des produits */
+export const panier = [];
+
 
 /* Recharge le panier depuis localStorage sans remplacer le tableau */
 export const recharger = () => {
@@ -92,6 +93,12 @@ export const recharger = () => {
   // Remplace les articles du panier actuel
   panier.splice(0, panier.length, ...nouveauPanier);
 };
+
+/* Initialise le panier après le chargement des produits */
+export const initialiserPanier = () => {
+  recharger();
+};
+
 
 /* Sauvegarde le panier après chaque modification */
 const sauvegarder = () => {

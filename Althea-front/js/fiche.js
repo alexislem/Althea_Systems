@@ -22,10 +22,65 @@ export const initialiserFiche = () => {
   // Récupère les données du produit
   const produit = trouverProduit(id);
 
-  if (!produit) {
-    console.warn(`Produit introuvable : ${id}`);
-    return;
+if (!produit) {
+
+  // Informe le visiteur
+  const titre = fiche.querySelector(".fiche-infos h1");
+
+  if (titre) {
+    titre.textContent = "Produit introuvable";
   }
+
+  document.title = "Produit introuvable - Althea Systems";
+
+  // Masque les informations de l'ancien produit
+  const prix = fiche.querySelector(".prix-fiche");
+  const stock = fiche.querySelector(".stock");
+
+  if (prix) {
+    prix.hidden = true;
+  }
+
+  if (stock) {
+    stock.textContent =
+      "Ce produit n'existe pas dans notre catalogue.";
+  }
+
+  // Désactive l'achat
+  const formulaire = fiche.querySelector("form.achat");
+
+  if (formulaire) {
+    formulaire.querySelectorAll(
+      "input, button, select"
+    ).forEach((element) => {
+      element.disabled = true;
+    });
+
+    const message = formulaire.querySelector(
+      ".message-achat"
+    );
+
+    if (message) {
+      message.textContent =
+        "Impossible d'ajouter ce produit au panier.";
+    }
+  }
+
+  // Masque les informations non pertinentes
+  const images = fiche.querySelector(".fiche-images");
+  const description = fiche.querySelector(
+    ".fiche-description"
+  );
+  const avis = document.querySelector(".avis");
+
+  if (images) images.hidden = true;
+  if (description) description.hidden = true;
+  if (avis) avis.hidden = true;
+
+  console.warn(`Produit introuvable : ${id}`);
+  return;
+}
+
 
   // Synchronise l'identifiant de la fiche
   fiche.dataset.id = produit.id;
