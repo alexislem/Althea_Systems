@@ -13,10 +13,8 @@
 
 ## Vérifications restantes
 
-- Tester les deux formulaires au clavier.
 - Faire vérifier une page par un camarade.
-- Vérifier les deux pages au validateur HTML.
-- Noter les erreurs éventuelles et leurs corrections.
+- Vérifier les avertissements CSP dans le navigateur local.
 
 ## Tests manuels
 
