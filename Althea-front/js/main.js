@@ -33,9 +33,17 @@ import {
   montrerErreurDonnees
 } from "./chargement.js";
 
+import {
+  initialiserInscription,
+  initialiserConnexion
+} from "./formulaires.js";
+
+
 /* Initialise les composants indépendants du catalogue */
 initialiserMenu();
 initialiserCarrousel();
+initialiserInscription();
+initialiserConnexion();
 
 /* Charge les produits avant les autres fonctionnalités */
 const zonePrincipale = document.querySelector("main");

@@ -133,6 +133,14 @@
           action="connexion.html"
           method="post">
 
+
+<!-- Résumé des erreurs accessible au clavier -->
+<div class="resume-erreurs"
+     tabindex="-1"
+     hidden>
+</div>
+
+
       <div class="champ">
 
         <label for="connexion-email">
@@ -174,9 +182,18 @@
 
       </div>
 
-      <a href="mot-de-passe-oublie.html">
-        Mot de passe oublié ?
-      </a>
+      
+<a href="#aide-mot-de-passe">
+  Mot de passe oublié ?
+</a>
+
+<p id="aide-mot-de-passe"
+   class="aide"
+   tabindex="-1">
+  La réinitialisation du mot de passe sera disponible
+  lorsque le service de connexion sera mis en place.
+</p>
+
 
       <button type="submit">
         Se connecter
