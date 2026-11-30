@@ -20,6 +20,15 @@ import {
 } from "./validation.js";
 
 
+import {
+  CLE,
+  panier,
+  recharger,
+  changerQuantite,
+  ajouter
+} from "./panier.js";
+
+
 /* Exécute les tests du catalogue, du tri et de la recherche */
 export const lancerTests = () => {
 
@@ -307,6 +316,90 @@ const verifierStockage = () => {
 };
 
 
+/* Vérifie la résistance du panier aux données invalides */
+const testerPanier = () => {
+
+  let sauvegarde = null;
+
+  const echecs = {
+    jsonCasse: false,
+    quantiteInvalide: false,
+    produitInconnu: false
+  };
+
+  try {
+
+    // Conserve la sauvegarde actuelle du visiteur
+    sauvegarde = localStorage.getItem(CLE);
+
+    // Test 32 : JSON cassé
+    localStorage.setItem(CLE, "{json incorrect");
+
+    recharger();
+
+    const jsonCasse = panier.length === 0;
+
+    // Prépare une ligne valide pour les autres tests
+    localStorage.setItem(
+      CLE,
+      JSON.stringify([
+        { id: "oxymetre", quantite: 2 }
+      ])
+    );
+
+    recharger();
+
+    // Test 33 : quantités hors limites
+    changerQuantite("oxymetre", -2);
+    changerQuantite("oxymetre", 100);
+
+    const quantiteInvalide =
+      panier.length === 1 &&
+      panier[0].id === "oxymetre" &&
+      panier[0].quantite === 2;
+
+    // Test 34 : produit inexistant
+    const panierAvant = JSON.stringify(panier);
+
+    ajouter("produit-inconnu");
+
+    const produitInconnu =
+      JSON.stringify(panier) === panierAvant;
+
+    return {
+      jsonCasse,
+      quantiteInvalide,
+      produitInconnu
+    };
+
+  } catch (erreur) {
+
+    console.warn("Tests du panier impossibles :", erreur);
+
+    return echecs;
+
+  } finally {
+
+    // Restaure toujours le panier d'origine
+    try {
+
+      if (sauvegarde === null) {
+        localStorage.removeItem(CLE);
+      } else {
+        localStorage.setItem(CLE, sauvegarde);
+      }
+
+      recharger();
+
+    } catch (erreur) {
+      console.warn("Restauration du panier impossible :", erreur);
+    }
+  }
+};
+
+const resultatsPanier = testerPanier();
+
+
   const essais = [
 
    
@@ -526,7 +619,22 @@ const verifierStockage = () => {
 [
   "Stockage local sans données sensibles",
   verifierStockage()
+],
+
+
+[
+  "Panier : JSON incorrect refusé",
+  resultatsPanier.jsonCasse
+],
+[
+  "Panier : quantité hors limites refusée",
+  resultatsPanier.quantiteInvalide
+],
+[
+  "Panier : produit inconnu refusé",
+  resultatsPanier.produitInconnu
 ]
+
 
   ];
 
