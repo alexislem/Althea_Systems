@@ -152,11 +152,13 @@
         <!-- Recherche par nom -->
         <div class="champ">
 
-          <label for="f-nom">Nom du produit</label>
+          
+        <label for="f-nom">Titre du produit</label>
 
-          <input id="f-nom"
-                 name="nom"
-                 type="search">
+        <input id="f-nom"
+              name="titre"
+              type="search">
+
 
         </div>
 
@@ -287,27 +289,53 @@
         </div>
 
         <!-- Choix du tri -->
-        <div class="champ">
+        
+<!-- Choix du tri -->
+<div class="champ">
 
-          <label for="f-tri">Trier par</label>
+  <label for="f-tri">Trier par</label>
 
-          <select id="f-tri" name="tri">
+  <select id="f-tri" name="tri">
 
-            <option value="recommande">
-              Recommandé
-            </option>
+    <option value="pertinence">
+      Pertinence
+    </option>
 
-            <option value="prix-croissant">
-              Prix croissant
-            </option>
+    <option value="prix">
+      Prix
+    </option>
 
-            <option value="prix-decroissant">
-              Prix décroissant
-            </option>
+    <option value="nouveaute">
+      Nouveauté
+    </option>
 
-          </select>
+    <option value="disponibilite">
+      Disponibilité
+    </option>
 
-        </div>
+  </select>
+
+</div>
+
+<!-- Sens du tri -->
+<div class="champ">
+
+  <label for="f-ordre">Ordre</label>
+
+  <select id="f-ordre" name="ordre">
+
+    <option value="asc">
+      Croissant
+    </option>
+
+    <option value="desc">
+      Décroissant
+    </option>
+
+  </select>
+
+</div>
+
 
         <button type="submit">
           Rechercher
