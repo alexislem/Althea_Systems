@@ -100,10 +100,11 @@ const demarrer = async () => {
     afficherPanier();
   });
   if (import.meta.env?.DEV && parametres.has("tests")) {
-    const { lancerTests, lancerTestsJour4, lancerTestsFormulaires } = await import("./tests.js");
+    const { lancerTests, lancerTestsJour4, lancerTestsFormulaires, lancerTestsPanier } = await import("./tests.js");
     lancerTests();
     lancerTestsJour4();
     lancerTestsFormulaires();
+    lancerTestsPanier();
   }
 };
 

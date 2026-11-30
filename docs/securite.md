@@ -47,8 +47,8 @@ Un nom de produit, un auteur d’avis ou un mot de recherche peut contenir du HT
 Ces données sont écrites exclusivement avec `textContent` ; les cartes et les avis sont construits avec
 `createElement` et `append`. Aucun `innerHTML` n’est utilisé dans le JavaScript livré.
 
-Le produit permanent de test contient `Gants nitrile <img src="x" onerror="alert(1)">`.
-Un avis contient aussi du HTML dans son auteur et son texte ; les notes doivent être des entiers de 1 à 5.
+Le test dans `js/tests.js` vérifie dans le navigateur qu’un nom contenant des balises reste du texte.
+Les données publiques contiennent des noms et avis de démonstration ordinaires. Les notes doivent être des entiers de 1 à 5.
 La recherche affiche le mot issu de l’adresse avec `textContent`, y compris un mot piégé.
 
 Avec `innerHTML`, la démonstration crée une vraie balise ; la CSP actuelle bloque toutefois son événement

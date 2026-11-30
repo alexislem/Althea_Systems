@@ -1,4 +1,26 @@
 import { formaterPrix } from "./outils.js";
+import { lirePanier } from "./panier.js";
+import { creerCarte } from "./catalogue.js";
+
+export const lancerTestsPanier = () => {
+  const chercher = (id) => id === "gants" ? { stock: 3 } : undefined;
+  const essais = [
+    ["JSON cassé", lirePanier("[", chercher).length === 0],
+    ["quantité hors limites", lirePanier('[{"id":"gants","quantite":4}]', chercher).length === 0],
+    ["produit inconnu", lirePanier('[{"id":"inconnu","quantite":1}]', chercher).length === 0],
+    ["panier valide", lirePanier('[{"id":"gants","quantite":2}]', chercher)[0]?.quantite === 2]
+  ];
+  if (typeof document !== "undefined") {
+    const nom = "Gants nitrile <b>texte de test</b>";
+    const carte = creerCarte({ id: "gants", nom, prix: 10, stock: 3 });
+    const lien = carte.querySelector("h3 a");
+    essais.push(["nom traité comme texte", lien?.textContent === nom && lien.childElementCount === 0]);
+  }
+  essais.forEach(([nom, ok]) => console.assert(ok, nom));
+  const reussis = essais.filter(([, ok]) => ok).length;
+  console.log(`Panier et affichage : ${reussis} / ${essais.length}`);
+  return { reussis, total: essais.length };
+};
 import { verifierNom, verifierEmail, verifierMotDePasse, verifierInscription } from "./validation.js";
 
 export const lancerTestsFormulaires = () => {

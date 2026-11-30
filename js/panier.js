@@ -11,13 +11,17 @@ export const charger = () => {
     stockageDisponible = false;
     return [];
   }
+  return lirePanier(texte);
+};
+
+export const lirePanier = (texte, chercherProduit = trouverProduit) => {
   try {
     const lignes = JSON.parse(texte ?? "[]");
     if (!Array.isArray(lignes)) return [];
     const valides = [];
     lignes.forEach((ligne) => {
       if (!ligne || typeof ligne !== "object" || typeof ligne.id !== "string") return;
-      const produit = trouverProduit(ligne.id);
+      const produit = chercherProduit(ligne.id);
       if (!produit || produit.stock < 1 || !Number.isInteger(ligne.quantite)
         || ligne.quantite < 1 || ligne.quantite > Math.min(99, produit.stock)) return;
       const existante = valides.find((l) => l.id === ligne.id);
