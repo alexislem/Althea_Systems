@@ -44,14 +44,6 @@ export const produits = [
     prioritaire: false
   },
 
-  {
-    id: "gants-nitrile-test-xss",
-    nom: 'Gants nitrile <img src="x" onerror="alert(1)">',
-    prix: 12.90,
-    stock: 5,
-    prioritaire: false
-  }
-
 ];
 
 /* Recherche d'un produit par son identifiant */

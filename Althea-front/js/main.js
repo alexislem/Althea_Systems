@@ -20,15 +20,12 @@ import {
   afficherPanier
 } from "./vue-panier.js";
 
+
 /* Initialise les composants des différentes pages */
 initialiserMenu();
 initialiserCarrousel();
 initialiserFiche();
-initialiserVuePanier();
 chargerAvis();
-initialiserRecherche();
-
-/* Initialise la recherche sur la page Recherche */
 initialiserRecherche();
 
 /* Récupération des éléments du catalogue */
