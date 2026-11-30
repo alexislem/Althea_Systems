@@ -16,7 +16,6 @@ import {
 } from "./panier.js";
 
 import { mettreAJourIcone } from "./icone-panier.js";
-import { lancerTests } from "./tests.js";
 import { initialiserMenu } from "./menu.js";
 import { initialiserCarrousel } from "./carrousel.js";
 import { initialiserFiche } from "./fiche.js";
@@ -184,12 +183,12 @@ if (catalogueCharge) {
     initialiserVuePanier();
   }
 
-  /* Lance les tests uniquement avec ?tests */
+  /* Charge les tests uniquement en développement */
   if (
-    new URLSearchParams(window.location.search).has(
-      "tests"
-    )
+    import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).has("tests")
   ) {
+    const { lancerTests } = await import("./tests.js");
     lancerTests();
   }
 
