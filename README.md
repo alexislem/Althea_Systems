@@ -5,13 +5,16 @@
 
 Althea Systems est un site de présentation et de vente d'équipements médicaux destiné aux particuliers et aux professionnels de santé.
 
-Ce projet a été réalisé dans le cadre de trois travaux pratiques :
+Ce projet a été réalisé dans le cadre de quatre travaux pratiques :
 
 - **Jour 1 — Structurer et styliser** : création des pages HTML, structure sémantique et premiers styles CSS.
 - **Jour 2 — Responsive et mise en page** : adaptation aux écrans, accessibilité, sécurité et amélioration de la présentation.
 - **Jour 3 — JavaScript et DOM** : développement des fonctionnalités interactives, du catalogue, de la recherche, des avis clients et du panier.
+- **Jour 4 — JavaScript avancé et outils de build** : recherche avancée, validation des formulaires, sécurité, internationalisation, prise en charge du RTL, npm, Vite et préparation du rendu final.
 
 L'objectif est de développer un site multipage en HTML5, CSS3 et JavaScript ES6, responsive, accessible et respectant les bonnes pratiques de sécurité et de développement.
+
+Le projet utilise npm et Vite pour le développement et la construction de la version de production.
 
 Il s'agit d'un projet pédagogique front-end. Les interactions commerciales sont simulées dans le navigateur, sans paiement ni commande réelle.
 
@@ -30,15 +33,273 @@ Il s'agit d'un projet pédagogique front-end. Les interactions commerciales sont
 | JavaScript ES6 | Fonctionnalités et interactions dynamiques |
 | DOM API | Création et modification des éléments HTML |
 | Modules JavaScript | Organisation et réutilisation du code |
-| Fetch API | Chargement des avis clients |
-| JSON | Stockage et échange de données structurées |
-| localStorage | Sauvegarde du panier dans le navigateur |
+| Fetch API | Chargement des produits, avis et traductions |
+| JSON | Catalogue, avis clients et dictionnaires de traduction |
+| localStorage | Sauvegarde du panier et de la langue |
+| Intl | Formatage des prix, nombres et pluriels |
+| Node.js | Environnement nécessaire aux outils de développement |
+| npm | Installation et gestion des dépendances |
+| Vite | Serveur de développement et construction du site |
 | Git | Gestion des versions |
 | GitHub | Hébergement et collaboration |
 | Lighthouse | Audits de performance et d'accessibilité |
 | W3C Validator | Validation HTML et CSS |
 
-Le projet fonctionne sans framework JavaScript et sans système de compilation.
+Le site fonctionne sans framework JavaScript.
+
+Vite est utilisé pour le développement et le build, avec la possibilité d'intégrer React ultérieurement.
+
+---
+
+## Installation et lancement du projet
+
+### Prérequis
+
+Pour exécuter Althea Systems, il faut disposer de :
+
+- Git
+- Node.js 20.19 ou supérieur
+- npm
+- Un navigateur récent
+- Visual Studio Code (recommandé)
+
+Les versions installées peuvent être vérifiées avec :
+
+```bash
+node -v
+npm -v
+git --version
+```
+
+### 1. Cloner le dépôt GitHub
+
+Ouvrir un terminal, puis exécuter :
+
+```bash
+git clone https://github.com/alexislem/Althea_Systems.git
+cd Althea_Systems/Althea-front
+```
+
+Le projet doit être lancé depuis le dossier `Althea-front`, qui contient `package.json`.
+
+### 2. Installer les dépendances
+
+Exécuter :
+
+```bash
+npm install
+```
+
+Cette commande installe les dépendances déclarées dans `package.json` et verrouillées dans `package-lock.json`.
+
+Le dossier `node_modules/` est créé automatiquement.
+
+Il ne doit pas être ajouté au dépôt GitHub.
+
+### 3. Démarrer le serveur de développement
+
+Exécuter :
+
+```bash
+npm run dev
+```
+
+Vite affiche une adresse locale, généralement :
+
+http://localhost:5173/
+
+Ouvrir cette adresse dans le navigateur.
+
+Le serveur recharge automatiquement les pages lorsque les fichiers du projet sont modifiés.
+
+Pour arrêter le serveur, utiliser `Ctrl + C` dans le terminal.
+
+### 4. Accéder aux sept pages
+
+| Page | Adresse |
+|---|---|
+| Accueil | http://localhost:5173/index.html |
+| Catalogue | http://localhost:5173/categorie.html |
+| Produit | http://localhost:5173/produit.html?id=oxymetre |
+| Recherche | http://localhost:5173/recherche.html |
+| Panier | http://localhost:5173/panier.html |
+| Inscription | http://localhost:5173/inscription.html |
+| Connexion | http://localhost:5173/connexion.html |
+
+Le port peut changer si `5173` est déjà utilisé. Dans ce cas, utiliser l'adresse indiquée par Vite.
+
+### 5. Choisir la langue
+
+Althea Systems prend en charge trois langues :
+
+| Code | Langue | Sens de lecture |
+|---|---|---|
+| `fr` | Français | Gauche vers droite |
+| `en` | Anglais | Gauche vers droite |
+| `ar` | Arabe | Droite vers gauche |
+
+La langue peut être sélectionnée depuis le menu de navigation ou directement dans l'URL.
+
+Exemples :
+
+- http://localhost:5173/index.html?lang=fr
+- http://localhost:5173/index.html?lang=en
+- http://localhost:5173/index.html?lang=ar
+
+Le dernier choix de langue est sauvegardé dans `localStorage` sous la clé `althea-langue`.
+
+### 6. Exécuter les tests automatiques
+
+Les tests JavaScript sont disponibles uniquement en développement.
+
+Lancer le serveur :
+
+```bash
+npm run dev
+```
+
+Puis ouvrir :
+
+http://localhost:5173/categorie.html?tests&lang=fr
+
+Appuyer sur `F12`, puis ouvrir l'onglet Console des outils de développement.
+
+Résultat attendu :
+
+```text
+Tests : 31 / 31 réussis
+```
+
+Les tests couvrent notamment :
+
+- Le formatage des prix
+- Le tri des produits
+- Les produits épuisés
+- Le filtrage du catalogue
+- La protection XSS
+- Les paramètres de recherche invalides
+- La distance de Levenshtein
+- Le classement par pertinence
+- Les tris avancés
+- La validation des formulaires
+- Les règles des mots de passe
+- Le stockage local sans données sensibles
+
+### 7. Construire la version de production
+
+Exécuter :
+
+```bash
+npm run build
+```
+
+Vite génère le dossier `dist/`.
+
+Ce dossier contient les sept pages HTML et les ressources nécessaires au fonctionnement du site.
+
+Les fichiers JavaScript et CSS sont optimisés et minifiés.
+
+Les ressources présentes dans `public/` sont copiées vers `dist/`.
+
+Les tests JavaScript ne sont pas inclus dans le bundle de production lorsqu'ils sont chargés uniquement derrière `import.meta.env.DEV`.
+
+### 8. Prévisualiser la production
+
+Exécuter :
+
+```bash
+npm run preview
+```
+
+Ouvrir l'adresse indiquée, généralement :
+
+http://localhost:4173/
+
+Vérifier que les sept pages, les produits, le panier et les trois langues fonctionnent correctement.
+
+L'URL contenant `?tests` ne doit pas exécuter les tests automatiques dans cette version.
+
+### 9. Installation propre
+
+Pour vérifier que le projet est reproductible, il est recommandé de le cloner dans un nouveau dossier vide.
+
+Exécuter :
+
+```bash
+git clone https://github.com/alexislem/Althea_Systems.git
+cd Althea_Systems/Althea-front
+npm install
+npm run dev
+```
+
+Si les pages et les ressources se chargent correctement, l'installation est reproductible.
+
+---
+
+## Organisation du projet
+
+Le dépôt GitHub contient le dossier `Althea-front`, dans lequel se trouvent les fichiers du site.
+
+```text
+Althea_Systems/
+├── .gitignore
+├── README.md
+│
+└── Althea-front/
+    ├── css/
+    │   ├── variables.css
+    │   └── style.css
+    │
+    ├── js/
+    │   ├── main.js
+    │   ├── produits.js
+    │   ├── outils.js
+    │   ├── tri.js
+    │   ├── catalogue.js
+    │   ├── recherche.js
+    │   ├── fiche.js
+    │   ├── avis.js
+    │   ├── panier.js
+    │   ├── vue-panier.js
+    │   ├── icone-panier.js
+    │   ├── menu.js
+    │   ├── carrousel.js
+    │   ├── validation.js
+    │   ├── formulaires.js
+    │   ├── langue.js
+    │   ├── chargement.js
+    │   └── tests.js
+    │
+    ├── public/
+    │   ├── img/
+    │   ├── data/
+    │   │   ├── produits.json
+    │   │   └── avis.json
+    │   └── i18n/
+    │       ├── fr.json
+    │       ├── en.json
+    │       └── ar.json
+    │
+    ├── docs/
+    │   ├── demo.md
+    │   └── autres documents du TP
+    │
+    ├── index.html
+    ├── categorie.html
+    ├── produit.html
+    ├── recherche.html
+    ├── panier.html
+    ├── inscription.html
+    ├── connexion.html
+    │
+    ├── package.json
+    ├── package-lock.json
+    └── vite.config.js
+```
+
+Les dossiers `node_modules/` et `dist/` sont générés automatiquement et ignorés par Git.
+
+Le dossier `docs/` contient les documents de suivi et d'évaluation du projet.
 
 ---
 
@@ -46,9 +307,13 @@ Le projet fonctionne sans framework JavaScript et sans système de compilation.
 
 ### Accueil — index.html
 
+La page d'accueil présente l'entreprise et les principales catégories de produits.
+
+Fonctionnalités :
+
 - En-tête avec logo et navigation
 - Formulaire de recherche rapide
-- Choix de langue
+- Choix de la langue
 - Menu responsive utilisable au clavier
 - Carrousel de trois diapositives
 - Boutons Précédent et Suivant
@@ -62,11 +327,17 @@ Le carrousel est rendu interactif avec JavaScript.
 
 Le menu peut être ouvert au clavier et fermé avec la touche Échap.
 
+La page est traduite en français, anglais et arabe.
+
 ### Catégorie — categorie.html
+
+La page Catégorie présente le catalogue d'équipements médicaux.
+
+Fonctionnalités :
 
 - Bandeau avec image et titre superposé
 - Présentation de la catégorie Diagnostic
-- Catalogue de sept produits
+- Catalogue de huit produits
 - Cartes produits générées en JavaScript
 - Grille responsive
 - Tri recommandé
@@ -78,23 +349,29 @@ Le menu peut être ouvert au clavier et fermé avec la touche Échap.
 - Boutons désactivés pour les produits épuisés
 - Ajout au panier
 
-Le catalogue utilise les données du fichier `js/produits.js`.
+Les produits sont chargés depuis `public/data/produits.json`.
 
-Un septième produit contenant du HTML est utilisé pour tester la sécurité contre les injections XSS.
+Le module `js/produits.js` valide et prépare les données avant leur utilisation.
+
+Un produit contenant du texte HTML piégé permet de vérifier la sécurité contre les injections XSS.
 
 La pagination HTML initiale est conservée comme élément de maquette, mais n'est pas utilisée par le catalogue dynamique.
 
 ### Produit — produit.html
 
+La page Produit présente une fiche détaillée.
+
+Fonctionnalités :
+
 - Fil d'Ariane
 - Galerie de photographies responsive
-- Nom et prix du produit actualisés avec JavaScript
 - Identification du produit depuis son URL
+- Nom et prix actualisés avec JavaScript
 - Affichage de la disponibilité
 - Formulaire d'achat
 - Vérification des quantités entre 1 et 10
 - Désactivation de l'achat en cas de rupture
-- Message de confirmation après ajout au panier
+- Message de confirmation
 - Description et caractéristiques techniques
 - Tableau comparatif des tailles de brassard
 - Produits similaires
@@ -102,110 +379,156 @@ La pagination HTML initiale est conservée comme élément de maquette, mais n'e
 - Calcul automatique de la note moyenne
 - Version imprimable
 
-La fiche récupère l'identifiant du produit dans l'adresse.
-
 Exemple :
 
-`produit.html?id=tensiometre-consultation`
+```text
+produit.html?id=oxymetre
+```
 
-Le nom, le prix et la disponibilité sont récupérés depuis `produits.js`.
+Le nom, le prix et la disponibilité sont récupérés depuis le catalogue.
 
-Certaines images et caractéristiques techniques restent des données de démonstration communes aux différentes fiches.
+Des traductions sont prévues pour les noms et descriptions des produits possédant une clé dans les dictionnaires.
+
+Certaines illustrations et caractéristiques techniques restent des éléments de démonstration communs aux différentes fiches.
 
 ### Recherche — recherche.html
 
+La page Recherche permet de retrouver des équipements médicaux selon plusieurs critères.
+
+Fonctionnalités :
+
 - Recherche rapide depuis l'en-tête
-- Recherche avancée par nom
-- Normalisation des accents et majuscules
+- Recherche avancée par titre
+- Recherche par description
+- Recherche par caractéristique
+- Filtre par catégorie
 - Filtre par prix minimum
 - Filtre par prix maximum
 - Filtre de disponibilité
-- Tri recommandé
-- Tri par prix croissant
-- Tri par prix décroissant
+- Tri par pertinence
+- Tri par prix
+- Tri par nouveauté
+- Tri par disponibilité
+- Sens de tri croissant ou décroissant
+- Recherche en direct
+- Conservation des paramètres dans l'URL
 - Affichage du nombre de résultats
 - Message lorsqu'aucun produit n'est trouvé
-- Conservation des paramètres dans l'URL
-- Conservation des filtres après rechargement
-- Ajout au panier depuis les résultats
 
-Les résultats sont générés automatiquement avec JavaScript.
+La fonction `normaliser()` permet de comparer les textes sans tenir compte des majuscules et des accents.
 
-Le formulaire conserve les champs de recherche par description, caractéristique et catégorie prévus dans la maquette.
+La recherche utilise également la distance de Levenshtein pour détecter les mots proches.
 
-Ces derniers ne disposent pas encore d'une logique de filtrage, car les objets du catalogue ne contiennent pas les informations correspondantes.
+Les résultats sont classés selon plusieurs niveaux :
 
-L'ancienne pagination statique n'est plus utilisée.
+1. Correspondance exacte
+2. Correspondance avec un caractère de différence
+3. Texte commençant par le terme recherché
+4. Texte contenant le terme recherché
+
+Les critères sont récupérés avec `URLSearchParams`.
+
+Les catégories, les prix et les options de tri sont vérifiés avant utilisation.
 
 ### Panier — panier.html
 
-La page Panier a été développée au Jour 3.
+La page Panier permet de gérer les produits sélectionnés.
 
 Fonctionnalités :
 
 - Affichage des articles ajoutés
-- Affichage du nom et du prix des produits
+- Affichage des noms et des prix
 - Modification des quantités
 - Suppression des articles
-- Calcul du sous-total de chaque ligne
+- Calcul du sous-total par ligne
 - Calcul du total TTC
 - Message lorsque le panier est vide
 - Actualisation du compteur dans l'en-tête
-- Sauvegarde avec localStorage
+- Sauvegarde avec `localStorage`
 - Conservation des articles après actualisation
 - Synchronisation entre plusieurs onglets
 
-Les produits et leurs quantités sont conservés localement dans le navigateur.
+Les noms des produits peuvent être traduits à partir de leur identifiant.
 
-### Connexion — connexion.html
-
-- Adresse e-mail
-- Mot de passe
-- Validation HTML des champs
-- Messages d'erreur
-- Lien vers l'inscription
-
-Le formulaire est préparé pour une future intégration avec un serveur d'authentification.
-
-Aucune authentification réelle n'est encore disponible.
+Le panier est conservé localement dans le navigateur.
 
 ### Inscription — inscription.html
 
-- Prénom et nom
+La page Inscription contient un formulaire avec validation JavaScript.
+
+Champs :
+
+- Prénom
+- Nom
 - Adresse e-mail
-- Mot de passe de 12 caractères minimum
+- Mot de passe
 - Confirmation du mot de passe
 - Acceptation obligatoire des CGU
-- Validation HTML des champs
 
-La création effective d'un compte nécessitera un serveur applicatif.
+Le mot de passe doit respecter cinq règles :
+
+1. Contenir au moins 8 caractères
+2. Contenir une majuscule
+3. Contenir une minuscule
+4. Contenir un chiffre
+5. Contenir un caractère spécial
+
+Les règles sont actualisées pendant la saisie.
+
+Les erreurs sont affichées à proximité des champs et dans un résumé accessible au clavier.
+
+Les messages sont traduits selon la langue choisie.
+
+Le formulaire valide les informations, mais ne crée pas de compte réel.
+
+### Connexion — connexion.html
+
+La page Connexion comprend :
+
+- Adresse e-mail
+- Mot de passe
+- Validation des champs
+- Messages d'erreur accessibles
+- Résumé des erreurs
+- Lien « Mot de passe oublié ? »
+- Lien vers l'inscription
+
+Une réponse du serveur est simulée après environ 600 ms.
+
+Le bouton est temporairement désactivé pendant cette simulation pour éviter les doubles soumissions.
+
+En cas d'échec, un message générique est affiché et le mot de passe est effacé.
+
+Aucune authentification réelle n'est disponible pour le moment.
 
 ---
 
-## JavaScript — Jour 3
-
-### Organisation des fichiers
+## JavaScript — Organisation des modules
 
 Le code JavaScript est organisé en modules ES6 afin de séparer les responsabilités et de faciliter la maintenance.
 
-Les fichiers sont situés dans `Althea-front/js/`.
+Les modules se trouvent dans `Althea-front/js/`.
 
 | Fichier | Rôle |
 |---|---|
-| `main.js` | Point d'entrée, initialise les fonctionnalités des pages |
-| `produits.js` | Contient les données des produits et leur recherche par identifiant |
-| `outils.js` | Fonctions utilitaires, notamment le formatage des prix |
+| `main.js` | Point d'entrée et initialisation du site |
+| `produits.js` | Chargement et validation du catalogue |
+| `outils.js` | Fonctions utilitaires et formatage des prix |
 | `tri.js` | Tri recommandé et tri par prix |
-| `catalogue.js` | Création et affichage des cartes produits |
-| `recherche.js` | Recherche, normalisation et filtres |
-| `fiche.js` | Affichage dynamique de la fiche et gestion de l'achat |
-| `avis.js` | Chargement et affichage sécurisé des avis clients |
-| `panier.js` | Gestion des articles, quantités, suppressions et sauvegarde |
-| `vue-panier.js` | Affichage du panier et gestion des interactions |
-| `icone-panier.js` | Actualisation du compteur et de l'indicateur du panier |
-| `menu.js` | Gestion du menu responsive et du clavier |
-| `carrousel.js` | Navigation et gestion des pastilles actives |
-| `tests.js` | Tests automatiques des fonctions JavaScript |
+| `catalogue.js` | Création des cartes produits |
+| `recherche.js` | Recherche avancée, filtres et pertinence |
+| `fiche.js` | Affichage dynamique de la fiche produit |
+| `avis.js` | Chargement et affichage sécurisé des avis |
+| `panier.js` | Gestion et sauvegarde des articles |
+| `vue-panier.js` | Affichage et interactions du panier |
+| `icone-panier.js` | Actualisation du compteur du panier |
+| `menu.js` | Navigation responsive et clavier |
+| `carrousel.js` | Gestion du carrousel |
+| `validation.js` | Règles de validation des formulaires |
+| `formulaires.js` | Gestion des formulaires et erreurs |
+| `langue.js` | Chargement et application des traductions |
+| `chargement.js` | Messages de chargement et erreurs de données |
+| `tests.js` | Tests automatiques de développement |
 
 ### Fonctionnalités JavaScript utilisées
 
@@ -228,6 +551,10 @@ Le projet utilise notamment :
 - `localStorage`
 - Événement `storage`
 - `try/catch`
+- `Intl.NumberFormat`
+- `Intl.PluralRules`
+- `import.meta.env.DEV`
+- Import dynamique avec `import()`
 
 Ces fonctionnalités permettent de développer une interface dynamique sans framework.
 
@@ -237,9 +564,15 @@ Ces fonctionnalités permettent de développer une interface dynamique sans fram
 
 ### Données des produits
 
-Les produits sont définis dans `js/produits.js`.
+Les produits sont enregistrés dans :
 
-Chaque produit possède :
+```text
+Althea-front/public/data/produits.json
+```
+
+Le fichier contient huit produits de démonstration.
+
+Chaque produit comporte plusieurs propriétés.
 
 | Propriété | Description |
 |---|---|
@@ -247,7 +580,30 @@ Chaque produit possède :
 | `nom` | Nom du produit |
 | `prix` | Prix unitaire en euros |
 | `stock` | Quantité disponible |
-| `prioritaire` | Indique si le produit est mis en avant |
+| `prioritaire` | Mise en avant du produit |
+| `categorie` | Catégorie du produit |
+| `dateAjout` | Date d'ajout |
+| `description` | Description du produit |
+| `caracteristiques` | Liste des caractéristiques techniques |
+
+### Chargement et validation
+
+Le module `produits.js` charge le catalogue avec `fetch()`.
+
+Il vérifie notamment :
+
+- L'existence du fichier JSON
+- La réponse HTTP
+- Le format des données
+- La validité des identifiants
+- Le format des noms
+- Les prix positifs
+- Les stocks entiers positifs ou nuls
+- L'absence de doublons
+
+Les produits invalides sont ignorés.
+
+Des messages adaptés sont affichés lorsqu'une erreur empêche le chargement du catalogue.
 
 ### Règle du tri recommandé
 
@@ -257,7 +613,7 @@ Le catalogue applique l'ordre suivant :
 2. Autres produits disponibles
 3. Produits en rupture de stock
 
-Les produits épuisés restent toujours placés à la fin, même lorsqu'ils sont prioritaires.
+Les produits épuisés sont placés en dernier, même lorsqu'ils sont prioritaires.
 
 Pour le tri par prix, les produits disponibles sont classés par prix croissant ou décroissant, puis viennent les produits épuisés.
 
@@ -269,35 +625,68 @@ Lorsqu'un produit possède un stock égal à zéro :
 
 - Une indication de rupture est affichée.
 - Le bouton d'ajout au panier est désactivé.
-- La fonction d'ajout refuse également ce produit.
+- La fonction d'ajout refuse également le produit.
 
-Cette vérification empêche de dépendre uniquement des restrictions de l'interface.
+Cette vérification évite de dépendre uniquement des restrictions de l'interface.
 
 ---
 
-## Recherche et filtres
+## Recherche avancée
 
-La recherche utilise `URLSearchParams` pour récupérer les valeurs présentes dans l'adresse.
+### Normalisation
 
-Exemple :
+La fonction `normaliser()` permet de rechercher un produit sans tenir compte :
 
-`recherche.html?q=tensiometre`
+- Des majuscules
+- Des accents
+- Des espaces inutiles autour du texte
 
-La fonction `normaliser()` permet de rechercher un produit sans tenir compte des majuscules, des accents et des espaces inutiles autour du texte.
+Par exemple, `STETHOSCOPE` peut correspondre à `Stéthoscope`.
 
-Ainsi, les recherches `TENSIOMETRE` et `tensiometre` retrouvent les produits contenant le mot « Tensiomètre ».
+### Distance de Levenshtein
 
-Les valeurs numériques provenant de l'URL sont vérifiées avant utilisation.
+La recherche avancée utilise la distance de Levenshtein pour identifier certains mots proches de la recherche saisie.
 
-Un prix négatif, une valeur non numérique ou un tri inconnu ne doivent pas provoquer d'erreur JavaScript.
+Cela permet de mieux classer les résultats lorsqu'un caractère diffère.
 
-Les produits correspondants sont affichés automatiquement avec `afficherCatalogue()`.
+### Filtres
+
+Les filtres disponibles comprennent :
+
+- Le titre du produit
+- La description
+- Les caractéristiques
+- Les catégories
+- Le prix minimum
+- Le prix maximum
+- La disponibilité
+
+### Tris
+
+Les résultats peuvent être triés selon :
+
+- La pertinence
+- Le prix
+- La nouveauté
+- La disponibilité
+
+Un ordre croissant ou décroissant peut être sélectionné.
+
+Les paramètres invalides sont ignorés ou remplacés par des valeurs par défaut.
+
+### Recherche en direct
+
+Une temporisation permet de limiter le nombre de recherches exécutées pendant la saisie.
+
+Les résultats sont actualisés sans recharger entièrement la page.
+
+Les paramètres sont conservés dans l'URL avec `URLSearchParams`.
 
 ---
 
 ## Fiche produit et achat
 
-Le module `fiche.js` récupère l'identifiant du produit sélectionné dans l'URL.
+Le module `fiche.js` récupère l'identifiant du produit depuis l'URL.
 
 Il met à jour :
 
@@ -306,9 +695,11 @@ Il met à jour :
 - La disponibilité
 - Le bouton d'achat
 - Le titre de l'onglet
-- Le fil d'Ariane lorsque l'élément correspondant est présent
+- Le fil d'Ariane
 
-Le formulaire d'achat vérifie que la quantité choisie est un entier compris entre 1 et 10.
+Lorsque des traductions sont disponibles, le nom et la description sont adaptés à la langue choisie.
+
+Le formulaire d'achat vérifie que la quantité est un entier compris entre 1 et 10.
 
 Les valeurs incorrectes sont refusées avec un message explicite.
 
@@ -322,7 +713,9 @@ Après un ajout réussi, le compteur du panier est actualisé.
 
 Les avis clients sont enregistrés dans :
 
-`Althea-front/data/avis.json`
+```text
+Althea-front/public/data/avis.json
+```
 
 Le module `avis.js` utilise `fetch()` et `async/await` pour charger le fichier.
 
@@ -339,9 +732,13 @@ Les avis invalides sont ignorés.
 
 La moyenne des notes est calculée automatiquement avec `reduce()`.
 
+Le nombre d'avis et la moyenne sont formatés selon la langue active.
+
 Les avis utilisés pendant le TP sont fictifs et contiennent volontairement un exemple de code HTML malveillant pour vérifier la protection contre les injections XSS.
 
 Si le fichier JSON ne peut pas être chargé, un message informe l'utilisateur que les avis sont indisponibles.
+
+Les textes originaux des commentaires restent dans leur langue d'origine.
 
 ---
 
@@ -357,15 +754,17 @@ Les principales fonctions permettent :
 - De compter les articles
 - De calculer le total
 
-La page Panier est construite dynamiquement avec le module `vue-panier.js`.
+La page Panier est construite dynamiquement avec `vue-panier.js`.
 
 Les sous-totaux sont calculés à partir du prix et de la quantité de chaque article.
 
 ### Sauvegarde avec localStorage
 
-Le panier est sauvegardé dans le navigateur avec la clé :
+Le panier est sauvegardé dans le navigateur sous la clé :
 
-`althea-panier`
+```text
+althea-panier
+```
 
 La sauvegarde utilise `JSON.stringify()`.
 
@@ -373,16 +772,18 @@ Le chargement utilise `JSON.parse()` et `try/catch`.
 
 Seuls les identifiants et les quantités des produits sont conservés.
 
-Les prix sont toujours récupérés depuis `produits.js`.
+Les prix sont récupérés depuis les données du catalogue.
 
 Les données sauvegardées sont vérifiées avant utilisation :
 
-- Produit existant dans le catalogue
+- Produit existant
 - Quantité entière
 - Quantité comprise entre 1 et 99
 - Absence de doublon d'identifiant
 
 Les lignes invalides sont ignorées.
+
+Aucun mot de passe ni donnée bancaire n'est sauvegardé dans le panier.
 
 ### Synchronisation entre plusieurs onglets
 
@@ -392,9 +793,209 @@ La fonction `recharger()` relit les données enregistrées.
 
 Elle utilise `splice()` pour remplacer le contenu du tableau sans modifier sa référence.
 
-Le compteur, les articles et le total du panier sont ensuite actualisés.
+Le compteur, les articles et le total sont actualisés.
 
-Les changements deviennent visibles entre deux onglets sans rechargement manuel.
+---
+
+## Formulaires et validation
+
+Les modules `validation.js` et `formulaires.js` gèrent les formulaires d'inscription et de connexion.
+
+### Vérification des noms
+
+Les noms doivent contenir des lettres.
+
+Les espaces, apostrophes et tirets sont autorisés.
+
+La longueur maximale est limitée à 50 caractères.
+
+### Vérification de l'adresse e-mail
+
+Le formulaire vérifie le format de l'adresse e-mail et sa longueur maximale.
+
+### Vérification du mot de passe
+
+Le mot de passe doit respecter cinq règles :
+
+- Au moins 8 caractères
+- Au moins une majuscule
+- Au moins une minuscule
+- Au moins un chiffre
+- Au moins un caractère spécial
+
+Les règles sont contrôlées pendant la saisie.
+
+### Gestion des erreurs
+
+Les champs incorrects sont identifiés avec `aria-invalid`.
+
+Les messages d'erreur sont associés aux champs avec `aria-describedby`.
+
+Un résumé accessible permet de retrouver les champs incorrects au clavier.
+
+Les messages sont traduits selon la langue active.
+
+### Connexion simulée
+
+La connexion utilise une réponse simulée après environ 600 ms.
+
+Aucun serveur d'authentification réel n'est présent.
+
+Le projet ne stocke pas les mots de passe des utilisateurs.
+
+---
+
+## Internationalisation — Français, anglais et arabe
+
+L'internationalisation a été ajoutée au Jour 4.
+
+Le site prend en charge :
+
+- Français (`fr`)
+- Anglais (`en`)
+- Arabe (`ar`)
+
+### Organisation des traductions
+
+Les dictionnaires se trouvent dans :
+
+```text
+Althea-front/public/i18n/
+```
+
+Ils sont répartis dans trois fichiers :
+
+- `fr.json`
+- `en.json`
+- `ar.json`
+
+Le module `js/langue.js` charge les traductions avec `fetch()`.
+
+### Application des traductions
+
+Les éléments HTML utilisent les attributs suivants :
+
+- `data-i18n`
+- `data-i18n-aria-label`
+- `data-i18n-placeholder`
+
+La traduction est appliquée avec `textContent` pour éviter l'interprétation de code HTML.
+
+Les messages JavaScript utilisent les fonctions `t()` et `tn()`.
+
+La fonction `tn()` prend en charge les règles de pluriel de la langue sélectionnée.
+
+### Choix de la langue
+
+La priorité est la suivante :
+
+1. Paramètre `lang` de l'URL
+2. Langue sauvegardée dans `localStorage`
+3. Langue du navigateur
+4. Français par défaut
+
+Une traduction française peut être utilisée comme solution de secours lorsqu'une clé est absente dans la langue active.
+
+### Prise en charge du RTL
+
+L'arabe utilise un affichage de droite à gauche.
+
+Le module de langue adapte les attributs `lang` et `dir` de l'élément HTML.
+
+Les feuilles CSS et les composants concernés prennent en compte le sens de lecture.
+
+Les sept pages principales disposent de traductions d'interface.
+
+Certaines données de démonstration, comme les commentaires des avis clients ou des caractéristiques propres aux produits, restent dans leur langue d'origine.
+
+---
+
+## npm, Vite et construction du site
+
+### package.json
+
+Le fichier `package.json` contient les informations du projet et les scripts npm.
+
+Les scripts disponibles sont :
+
+```json
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+```
+
+### Serveur de développement
+
+La commande :
+
+```bash
+npm run dev
+```
+
+démarre Vite et permet de développer le site avec rechargement automatique.
+
+### Configuration multipage
+
+Le fichier `vite.config.js` configure la construction des sept pages HTML.
+
+La propriété `base: "./"` permet d'utiliser des chemins relatifs pour le site construit.
+
+La liste des pages est définie dans la configuration du build.
+
+### Ressources publiques
+
+Le dossier `public/` contient les fichiers statiques nécessaires au site :
+
+- Images
+- Catalogue JSON
+- Avis JSON
+- Dictionnaires de traduction
+
+Ces ressources sont copiées dans la version construite.
+
+### Construction de production
+
+La commande :
+
+```bash
+npm run build
+```
+
+génère le dossier `dist/`.
+
+Les fichiers JavaScript et CSS sont optimisés et minifiés.
+
+Les fichiers générés peuvent recevoir une empreinte dans leur nom afin de faciliter la gestion du cache.
+
+### Tests réservés au développement
+
+Les tests sont chargés dynamiquement seulement lorsque l'environnement est en mode développement et que l'URL contient `?tests`.
+
+Le code utilise :
+
+```javascript
+if (
+  import.meta.env.DEV &&
+  new URLSearchParams(location.search).has("tests")
+) {
+  const { lancerTests } = await import("./tests.js");
+  lancerTests();
+}
+```
+
+Cette organisation évite d'inclure les tests dans la version destinée à être publiée.
+
+### Préparation de React
+
+Le projet utilise actuellement HTML, CSS et JavaScript sans framework.
+
+L'utilisation de npm et Vite prépare une éventuelle migration vers React.
+
+React n'est pas installé dans cette version du projet.
 
 ---
 
@@ -423,11 +1024,19 @@ Les principaux formats étudiés sont :
 
 Le site propose un mode sombre automatique grâce à la media query `prefers-color-scheme`.
 
-Les couleurs sont centralisées dans `css/variables.css`, ce qui permet de changer le thème sans modifier la structure HTML.
+Les couleurs sont centralisées dans `css/variables.css`.
 
 Les contrastes et la lisibilité des éléments sont pris en compte dans les modes clair et sombre.
 
 ![Capture de la page Accueil](Althea-front/captures/Mode_Clair_Accueil.png)
+
+### Affichage en arabe
+
+Le Jour 4 a ajouté la prise en charge du sens RTL.
+
+Les éléments de navigation, les textes et les formulaires doivent rester lisibles et utilisables en arabe.
+
+Les largeurs 320, 768 et 1 280 px font partie des vérifications finales.
 
 ---
 
@@ -446,7 +1055,7 @@ Les améliorations suivantes ont été réalisées :
 - Messages d'erreur explicites
 - Respect de `prefers-reduced-motion`
 - Contrastes adaptés aux modes clair et sombre
-- Tableau accessible aux lecteurs d'écran
+- Tableaux accessibles aux lecteurs d'écran
 - Gestion de `aria-expanded` pour le menu
 - Fermeture du menu avec Échap
 - Messages dynamiques avec `aria-live`
@@ -454,10 +1063,11 @@ Les améliorations suivantes ont été réalisées :
 - Libellés accessibles pour les boutons de suppression
 - Gestion du focus après suppression d'un produit
 - Indication de la diapositive active du carrousel
+- Résumé accessible des erreurs de formulaire
+- Traduction de plusieurs libellés accessibles
+- Prise en charge de la direction RTL
 
 Les fonctionnalités interactives sont prévues pour être utilisables au clavier.
-
-Une largeur de 360 px fait partie des formats de test de la recette finale.
 
 ---
 
@@ -476,9 +1086,11 @@ Les tests Lighthouse ont été réalisés en local sur les six pages initiales d
 
 Toutes les pages auditées avaient obtenu 100/100 en accessibilité.
 
-L'objectif du TP, fixé à 90/100 minimum, était donc atteint sur les six pages.
+L'objectif du TP, fixé à 90/100 minimum en accessibilité, était donc atteint sur les six pages.
 
-Ces résultats correspondent aux audits du Jour 2, avant l'intégration complète du JavaScript.
+Ces résultats correspondent aux audits du Jour 2, avant les évolutions complètes des Jours 3 et 4.
+
+Ils ne constituent pas une nouvelle mesure Lighthouse du build Vite.
 
 ---
 
@@ -486,11 +1098,11 @@ Ces résultats correspondent aux audits du Jour 2, avant l'intégration complèt
 
 ### Validation HTML
 
-Les six pages initiales ont été vérifiées avec Nu Html Checker.
+Les six pages initiales ont été vérifiées avec Nu Html Checker à la fin du Jour 2.
 
-Résultat obtenu : aucune erreur HTML.
+Résultat obtenu à cette étape : aucune erreur HTML.
 
-Des avertissements CSP ont été observés lors du téléversement des fichiers HTML.
+Des avertissements CSP avaient été observés lors du téléversement des fichiers HTML.
 
 Ils concernaient notamment les feuilles CSS et les images locales.
 
@@ -511,13 +1123,17 @@ Les tests et corrections sont détaillés dans :
 
 ---
 
-## Tests JavaScript — Jour 3
+## Tests JavaScript — Jours 3 et 4
 
 ### Tests automatiques
 
-Le fichier `js/tests.js` contient dix tests automatiques utilisant `console.assert()`.
+Le fichier `js/tests.js` contient 31 tests automatiques utilisant notamment `console.assert()`.
 
-Ils vérifient :
+Ils couvrent les fonctionnalités développées au cours des Jours 3 et 4.
+
+### Catalogue et tri
+
+Les premiers tests vérifient :
 
 1. Le formatage d'un prix décimal
 2. Le formatage d'un prix entier
@@ -530,36 +1146,88 @@ Ils vérifient :
 9. La normalisation du texte de recherche
 10. Le filtrage par prix maximum
 
-Pour lancer les tests, ouvrir :
+### Sécurité et recherche avancée
 
-`http://localhost:8000/categorie.html?tests`
+Les tests suivants contrôlent :
 
-Puis consulter la console des outils de développement du navigateur.
+11. La protection XSS du nom du produit
+12. Le rejet des catégories inconnues
+13. Le traitement d'un prix maximum invalide
+14. Le traitement d'un ordre de tri inconnu
+15. La distance de Levenshtein
+16. La correspondance exacte
+17. La correspondance avec un caractère différent
+18. La correspondance en début de texte
+19. La correspondance à l'intérieur du texte
+20. L'absence de correspondance
+21. L'ordre des résultats selon la pertinence
+22. Le tri par prix décroissant
+23. Le tri par nouveauté
+24. Le tri par disponibilité
+
+### Formulaires et stockage
+
+Les derniers tests vérifient :
+
+25. L'acceptation d'un nom avec apostrophe
+26. Le refus d'un nom uniquement numérique
+27. Le refus d'une adresse e-mail invalide
+28. Le refus d'un mot de passe trop court
+29. Le refus d'un mot de passe sans majuscule ni caractère spécial
+30. L'acceptation d'un mot de passe valide
+31. Le stockage local sans données sensibles
+
+### Exécution
+
+Lancer :
+
+```bash
+npm run dev
+```
+
+Puis ouvrir :
+
+http://localhost:5173/categorie.html?tests&lang=fr
+
+Consulter la console du navigateur avec `F12`.
 
 Résultat attendu :
 
-`Tests : 10 / 10 réussis`
+```text
+Tests : 31 / 31 réussis
+```
+
+Les tests ne sont pas exécutés dans la version de production générée par Vite.
 
 ### Tests fonctionnels
 
-La recette finale prévoit la vérification des fonctionnalités suivantes :
+La recette finale prévoit notamment :
 
-- Ouverture des pages sans erreur JavaScript ou CSP
-- Tris et filtres du catalogue
+- Ouverture des sept pages sans erreur JavaScript
+- Chargement du catalogue depuis JSON
+- Tris et filtres
 - Protection contre les injections HTML
 - Menu responsive au clavier
 - Navigation du carrousel
 - Recherche sans accent
+- Recherche approximative
+- Classement par pertinence
 - Affichage des avis clients
 - Validation des quantités d'achat
 - Calcul des sous-totaux et du total du panier
 - Suppression des articles
 - Sauvegarde dans localStorage
 - Synchronisation entre deux onglets
-- Affichage sur téléphone à 360 px
-- Lisibilité en mode sombre
+- Validation des formulaires
+- Vérification des règles de mot de passe
+- Traductions françaises, anglaises et arabes
+- Affichage RTL
+- Affichage sur mobile
+- Mode sombre
+- Construction de production avec Vite
+- Absence des tests dans le build final
 
-Les résultats sont documentés dans :
+Les tests et corrections des premières étapes sont documentés dans :
 
 `Althea-front/docs/tests-js.md`
 
@@ -575,6 +1243,32 @@ Des points d'arrêt ont permis de suivre :
 - Le calcul du total avec `reduce()`
 
 Les points d'arrêt utilisés pour les tests doivent être supprimés avant le rendu final.
+
+---
+
+## Démonstration et évaluation — Jour 4
+
+L'étape 16 prévoit une démonstration du site entre camarades.
+
+Chaque élève présente une page et un camarade réalise une évaluation.
+
+La grille comporte quatre critères notés de 0 à 2 points.
+
+| Critère | Vérifications | Note maximale |
+|---|---|---:|
+| Structure | Un h1, titres hiérarchisés, labels | 2 |
+| Écrans | 320, 768 et 1280 px, mode sombre, arabe | 2 |
+| Clavier | Tab, Entrée, Échap, focus visible | 2 |
+| Erreurs | Fichier absent, adresse piégée, affichage sécurisé | 2 |
+| **Total** | | **8** |
+
+Les observations, notes et corrections sont à renseigner dans :
+
+`Althea-front/docs/demo.md`
+
+Cette évaluation doit être réalisée avec un camarade avant le rendu final.
+
+La note et les éventuelles corrections ne sont pas renseignées ici tant que l'évaluation n'a pas été effectuée.
 
 ---
 
@@ -604,11 +1298,27 @@ Les points d'arrêt utilisés pour les tests doivent être supprimés avant le r
 | Nom et prix de la fiche non actualisés | Correction des sélecteurs DOM |
 | Panier réinitialisé entre les pages | Sauvegarde avec localStorage |
 | Produits de test réapparaissant après suppression | Suppression de l'ajout automatique des produits |
-| Erreur d'export de la variable panier | Ajout de `export const panier = charger()` |
-| Panier non synchronisé entre les onglets | Utilisation de l'événement storage |
+| Erreur d'export de la variable panier | Correction de l'initialisation du panier |
+| Panier non synchronisé entre les onglets | Utilisation de l'événement `storage` |
 | Conflits Git lors d'une Pull Request | Résolution manuelle des conflits |
 
-Ces corrections ont été suivies de tests pour vérifier que les fonctionnalités précédentes restaient opérationnelles.
+### Jour 4
+
+| Problème | Correction |
+|---|---|
+| Textes de certaines pages non traduits | Ajout des attributs `data-i18n` |
+| Textes arabes affichés avec le sens de lecture français | Prise en charge du RTL |
+| Résultats de recherche en français | Utilisation des traductions dans `recherche.js` |
+| Noms des produits restant en français sur la fiche | Recherche de traduction par identifiant |
+| Noms des produits du panier non traduits | Adaptation de `vue-panier.js` |
+| Libellés des formulaires non traduits | Ajout des clés dans les trois dictionnaires |
+| Besoin d'un serveur de développement commun | Installation de npm et Vite |
+| Ressources statiques nécessaires au build | Déplacement vers `public/` |
+| Construction limitée à l'accueil | Configuration multipage de Vite |
+| Tests inclus dans le code principal | Import dynamique réservé au développement |
+| Ancien guide d'installation avec Python | Mise à jour du README avec npm et Vite |
+
+Ces corrections ont été accompagnées de vérifications afin de conserver les fonctionnalités développées précédemment.
 
 ---
 
@@ -625,8 +1335,11 @@ Le projet intègre plusieurs mesures de sécurité :
 - Fichier `.gitignore`
 - Vérification des paramètres provenant des URL
 - Validation des quantités
-- Vérification des données de localStorage
+- Validation des données de localStorage
 - Affichage sécurisé avec `textContent`
+- Validation des formulaires
+- Absence de stockage des mots de passe
+- Tests exclus de la version de production
 
 ### Protection contre les injections XSS
 
@@ -644,7 +1357,7 @@ Les données non fiables ne doivent pas être insérées directement dans `inner
 
 La CSP limite les sources de contenu autorisées.
 
-Les tests du Jour 2 avaient confirmé le blocage des styles intégrés non autorisés.
+Les tests du Jour 2 avaient confirmé le blocage de certains styles intégrés non autorisés.
 
 Les protections et leurs limites sont détaillées dans :
 
@@ -655,6 +1368,10 @@ Les protections et leurs limites sont détaillées dans :
 Le site étant un prototype front-end, les vérifications JavaScript sont effectuées côté navigateur.
 
 Une application commerciale réelle nécessiterait également des contrôles côté serveur pour les prix, les stocks, les comptes et les paiements.
+
+Les fichiers générés dans `dist/` sont destinés à être publics.
+
+Aucun secret, mot de passe de service ou clé privée ne doit être placé dans les fichiers du front-end.
 
 ---
 
@@ -676,48 +1393,6 @@ L'aperçu avant impression tenait sur une page A4 dans les conditions testées a
 
 ---
 
-## Comment ouvrir le site
-
-### Prérequis
-
-Le projet nécessite :
-
-- Un navigateur moderne compatible avec JavaScript ES6
-- Python 3 ou un serveur HTTP local équivalent
-
-Depuis le Jour 3, le site doit être exécuté depuis un serveur local pour permettre le chargement des modules JavaScript et des avis avec `fetch()`.
-
-L'ouverture directe des fichiers HTML avec `file://` peut provoquer des restrictions du navigateur.
-
-### Méthode recommandée : serveur Python
-
-1. Télécharger ou cloner le dépôt GitHub.
-2. Ouvrir un terminal dans le dossier `Althea-front`.
-3. Exécuter la commande :
-
-```bash
-python -m http.server 8000
-```
-
-4. Ouvrir le navigateur à l'adresse :
-
-`http://localhost:8000/index.html`
-
-### Accès aux pages
-
-| Page | Adresse |
-|---|---|
-| Accueil | http://localhost:8000/index.html |
-| Catégorie | http://localhost:8000/categorie.html |
-| Produit | http://localhost:8000/produit.html?id=tensiometre-consultation |
-| Recherche | http://localhost:8000/recherche.html |
-| Connexion | http://localhost:8000/connexion.html |
-| Inscription | http://localhost:8000/inscription.html |
-| Panier | http://localhost:8000/panier.html |
-| Tests JavaScript | http://localhost:8000/categorie.html?tests |
-
----
-
 ## Limites du projet
 
 Le site est un prototype pédagogique.
@@ -729,19 +1404,19 @@ Certaines fonctionnalités restent à développer :
 - Paiement et validation de commande
 - Gestion des stocks côté serveur
 - Pagination dynamique
-- Recherche par description et caractéristiques
-- Filtrage fonctionnel par catégorie
-- Changement effectif de langue
-- Défilement automatique du carrousel
-- Données techniques propres à chaque produit
+- Données techniques entièrement adaptées à chaque fiche produit
+- Traduction complète des données de catalogue et des avis clients
 - Avis clients provenant d'une base de données
 - Synchronisation du panier entre différents appareils
+- Commandes et historiques d'achats réels
 
-Le panier actuel est enregistré dans le navigateur utilisé.
+Le panier est enregistré dans le navigateur utilisé.
 
 Les produits, les illustrations et les avis sont des données de démonstration.
 
-Une version future pourrait intégrer une API, une base de données et un système de paiement.
+Les sept pages principales disposent d'une interface multilingue, mais certains contenus provenant des données restent dans leur langue d'origine.
+
+Une version future pourrait intégrer une API, une base de données, un système de paiement et React.
 
 ---
 
@@ -749,9 +1424,21 @@ Une version future pourrait intégrer une API, une base de données et un systè
 
 Le projet utilise Git et GitHub pour gérer les différentes étapes du développement.
 
-Les modifications ont été organisées en branches, puis intégrées à `main` à l'aide de Pull Requests.
+Les modifications sont organisées en branches, puis intégrées à `main` à l'aide de Pull Requests.
 
-Cette organisation permet de suivre les changements et de vérifier les fonctionnalités avant leur fusion.
+Cette organisation permet de suivre les changements, de relire le code et de vérifier les fonctionnalités avant leur fusion.
+
+### Vérification des contributions
+
+La commande :
+
+```bash
+git shortlog -sn HEAD
+```
+
+permet de consulter le nombre de commits par auteur.
+
+Cette vérification fait partie du rendu final du Jour 4.
 
 ### Versions du projet
 
@@ -760,13 +1447,32 @@ Cette organisation permet de suivre les changements et de vérifier les fonction
 | Jour 1 | Structure HTML et premiers styles |
 | Jour 2 | Responsive, accessibilité, sécurité et audits |
 | Jour 3 | JavaScript, catalogue dynamique, recherche, avis et panier |
+| Jour 4 | Recherche avancée, formulaires, sécurité, i18n, RTL, npm et Vite |
 
 ### Tags Git
 
-Les versions de rendu sont identifiées par les étiquettes :
+Les versions du projet peuvent être identifiées avec des tags Git :
 
-- `jour-2` : version du TP Responsive
-- `jour-3` : version finale du TP JavaScript, à créer après la fusion de la dernière branche
+- `jour-2` : rendu du TP Responsive
+- `jour-3` : rendu du TP JavaScript
+- `jour-4` : rendu final du TP Jour 4
+
+Le tag `jour-4` doit être créé sur `main` après la fusion des corrections et de la documentation finale.
+
+Commandes :
+
+```bash
+git switch main
+git pull origin main
+git tag jour-4
+git push origin jour-4
+```
+
+Avant de créer le tag, vérifier qu'il n'existe pas déjà avec :
+
+```bash
+git tag -l jour-4
+```
 
 Les tags permettent de retrouver précisément les versions remises à l'enseignant.
 
@@ -778,4 +1484,22 @@ Le code source du projet est disponible à l'adresse :
 
 https://github.com/alexislem/Althea_Systems
 
-Le dépôt contient les fichiers HTML, CSS, JavaScript, les images, les données JSON et la documentation du projet.
+Le dépôt contient les fichiers HTML, CSS et JavaScript, les ressources du catalogue, les traductions, les configurations npm et Vite ainsi que la documentation des travaux pratiques.
+
+Le fichier `README.md` présente le projet et explique comment le lancer.
+
+Le document `Althea-front/docs/demo.md` est prévu pour conserver les résultats de l'évaluation finale du Jour 4.
+
+---
+
+## Conclusion
+
+Althea Systems est un projet front-end développé progressivement au cours de quatre journées de travaux pratiques.
+
+Les premières étapes ont permis de construire un site responsive et accessible.
+
+Le Jour 3 a apporté les fonctionnalités JavaScript principales : catalogue dynamique, recherche, fiches produits, avis et panier.
+
+Le Jour 4 a permis d'améliorer la recherche, de sécuriser la validation des formulaires, d'ajouter trois langues et de préparer le projet à une construction de production avec npm et Vite.
+
+Le projet constitue une base pour une future application e-commerce intégrant une API, un serveur d'authentification, une base de données et éventuellement React.
