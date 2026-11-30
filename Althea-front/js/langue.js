@@ -215,8 +215,7 @@ export const initialiserLangue = async () => {
 
   // Définit la langue et le sens d'écriture du document
   document.documentElement.lang = langueActive;
-  document.documentElement.dir =
-    LANGUES[langueActive];
+  document.documentElement.dir = LANGUES[langueActive];
 
   // Mémorise le choix pour les pages suivantes
   try {
