@@ -10,7 +10,7 @@
     <title>Créer un compte · Althea Systems</title>
     <meta name="description"
       content="Formulaire d’inscription de la maquette Althea Systems.">
-    <link rel="icon" href="img/Logo.svg">
+    <link rel="icon" href="public/img/Logo.svg">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/main.js"></script>
@@ -21,7 +21,7 @@
 
     <header class="entete">
       <a class="logo" href="index.html">
-        <img src="img/Logo.svg" alt="Althea Systems, accueil"
+        <img src="public/img/Logo.svg" alt="Althea Systems, accueil"
           width="160" height="40">
       </a>
       <a class="panier" href="panier.html">
@@ -98,7 +98,7 @@
           </span>
         </p>
 
-        <p>
+        <div class="champ">
           <label for="mdp-inscription">Mot de passe (obligatoire)</label>
           <input id="mdp-inscription" name="motDePasse" type="password"
             autocomplete="new-password" minlength="8" required
@@ -109,14 +109,14 @@
           <span id="erreur-motDePasse" class="erreur">
             Saisissez au moins 8 caractères.
           </span>
-        </p>
-        <ul id="regles-mdp">
+          <ul id="regles-mdp" class="liste-reset">
           <li data-regle="longueur"></li>
           <li data-regle="majuscule"></li>
           <li data-regle="minuscule"></li>
           <li data-regle="chiffre"></li>
           <li data-regle="special"></li>
-        </ul>
+          </ul>
+        </div>
 
         <p>
           <label for="confirmation">

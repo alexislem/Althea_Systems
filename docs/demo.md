@@ -10,4 +10,13 @@ Depuis le dossier du projet, `npm ci` installe les dépendances du fichier de ve
 3. Soumettre les formulaires à vide, puis utiliser des valeurs fictives.
 4. Choisir l’anglais et l’arabe, puis vérifier la navigation et le sens de lecture.
 
-La revue par un camarade doit être effectuée et consignée après la démonstration.
+## Revue par un camarade
+
+| Critère | Vérification | Note sur 2 |
+|---|---|---|
+| Structure | Un titre principal, titres dans l’ordre et champs étiquetés | À compléter |
+| Écrans | 320, 768 et 1 280 px, mode sombre et arabe | À compléter |
+| Clavier | Tab, Entrée et Échap, avec focus visible | À compléter |
+| Erreurs | Catalogue indisponible, recherche vide et formulaire invalide | À compléter |
+
+Total sur 8 et corrections à apporter : à compléter après la démonstration.

@@ -8,7 +8,7 @@ export const creerCarte = (produit) => {
   article.className = "produit";
 
   const image = document.createElement("img");
-  image.src = `img/${fichierImage ?? `${id}.jpg`}`;
+  if (fichierImage) image.src = `${import.meta.env ? "" : "public/"}img/${fichierImage}`;
   image.alt = nom;
   image.width = 800;
   image.height = 600;

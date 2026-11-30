@@ -2,7 +2,7 @@ import { produits } from "./produits.js";
 import { trierCatalogue } from "./tri.js";
 import { afficherCatalogue } from "./catalogue.js";
 import { attendre } from "./outils.js";
-import { t, tn } from "./langue.js";
+import { actualiserLiensLangues, t, tn } from "./langue.js";
 
 export const normaliser = (texte) => String(texte).normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -141,8 +141,10 @@ export const initialiserRecherche = () => {
     const valeurs = new URLSearchParams(new FormData(formulaire));
     const nouveauxCriteres = lireCriteres(valeurs);
     const url = new URL(location.href);
+    if (url.searchParams.has("lang")) valeurs.set("lang", url.searchParams.get("lang"));
     url.search = valeurs.toString();
     history.replaceState(null, "", url);
+    actualiserLiensLangues();
     if (entete) entete.value = nouveauxCriteres.titre;
     const ordre = formulaire.elements.namedItem("ordre");
     ordre.disabled = nouveauxCriteres.tri === "pertinence";

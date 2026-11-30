@@ -1,4 +1,25 @@
 import { formaterPrix } from "./outils.js";
+import { verifierNom, verifierEmail, verifierMotDePasse, verifierInscription } from "./validation.js";
+
+export const lancerTestsFormulaires = () => {
+  const essais = [
+    ["apostrophe typographique autorisée", verifierNom("N’Diaye") === null],
+    ["nom numérique refusé", verifierNom("12345") !== null],
+    ["adresse sans arobase refusée", verifierEmail("nom.exemple.fr") !== null],
+    ["sept caractères refusés", verifierMotDePasse("Abcde1!") !== null],
+    ["mot de passe incomplet refusé", verifierMotDePasse("abcdefg1") !== null],
+    ["cinq règles respectées", verifierMotDePasse("Abcdef1!") === null],
+    ["confirmation différente", verifierInscription({ motDePasse: "Abcdef1!", confirmation: "Autre1!!" }).confirmation === "erreur-confirmation"]
+  ];
+  if (typeof window !== "undefined") {
+    essais.push(["seuls le panier et la langue sont stockés",
+      Object.keys(localStorage).every((cle) => ["althea-panier", "althea-langue"].includes(cle))]);
+  }
+  essais.forEach(([nom, ok]) => console.assert(ok, `Échec : ${nom}`));
+  const reussis = essais.filter(([, ok]) => ok).length;
+  console.log(`Formulaires : ${reussis} / ${essais.length} tests réussis`);
+  return { reussis, total: essais.length };
+};
 import { trierCatalogue, trierPar } from "./tri.js";
 import { normaliser, filtrerProduits, lireCriteres, distance, correspondance, chercher, trierResultats } from "./recherche.js";
 
@@ -12,8 +33,8 @@ export const lancerTests = () => {
   const avant = JSON.stringify(liste);
   const tries = trierCatalogue(liste);
   const essais = [
-    ["prix 89.9", formaterPrix(89.9) === "89,90 €"],
-    ["prix 24", formaterPrix(24) === "24,00 €"],
+    ["prix 89.9", formaterPrix(89.9, "fr-FR") === "89,90\u00a0€"],
+    ["prix 24", formaterPrix(24, "fr-FR") === "24,00\u00a0€"],
     ["épuisés à la fin", tries.slice(-2).every((p) => p.stock === 0)],
     ["prioritaire en tête", tries[0].id === "prioritaire"],
     ["prioritaire épuisé reste à la fin", tries.findIndex((p) => p.id === "prioritaire-epuise") > tries.findIndex((p) => p.id === "normal")],

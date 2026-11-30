@@ -1,3 +1,4 @@
+import { t } from "./langue.js";
 import { panier, calculerTotal, changerQuantite, supprimer, stockageDisponible } from "./panier.js";
 import { trouverProduit } from "./produits.js";
 import { formaterPrix } from "./outils.js";
@@ -19,7 +20,7 @@ export const afficherPanier = () => {
     const groupe = document.createElement("div");
     const label = document.createElement("label");
     label.htmlFor = `quantite-${id}`;
-    label.textContent = `Quantité — ${produit.nom}`;
+    label.textContent = `${t("quantite")}— ${produit.nom}`;
     const champ = document.createElement("input");
     champ.id = `quantite-${id}`;
     champ.type = "number";
@@ -31,19 +32,19 @@ export const afficherPanier = () => {
     groupe.append(label, champ);
     const total = document.createElement("p");
     total.className = "sous-total";
-    total.textContent = `Sous-total : ${formaterPrix(Math.round(produit.prix * 100) * quantite / 100)}`;
+    total.textContent = t("sous-total", { prix: formaterPrix(Math.round(produit.prix * 100) * quantite / 100) });
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.dataset.supprimer = id;
-    bouton.textContent = "Supprimer";
-    bouton.setAttribute("aria-label", `Supprimer ${produit.nom}`);
+    bouton.textContent = t("supprimer");
+    bouton.setAttribute("aria-label", t("supprimer-nom", { nom: produit.nom }));
     li.append(nom, groupe, total, bouton);
     liste.append(li);
   });
   document.querySelector("#total").textContent = formaterPrix(calculerTotal());
   document.querySelector("#panier-vide").hidden = panier.length !== 0;
   const stockage = document.querySelector("#message-stockage");
-  if (stockage) stockage.textContent = stockageDisponible ? "" : "Votre navigateur ne permet pas de sauvegarder le panier. Il restera disponible sur cette page uniquement.";
+  if (stockage) stockage.textContent = stockageDisponible ? "" : t("panier-stockage");
   mettreAJourIcone();
 };
 
@@ -59,7 +60,7 @@ export const initialiserPanier = () => {
     const quantite = texte === "" ? NaN : Number(texte);
     const ok = changerQuantite(id, quantite);
     afficherPanier();
-    message.textContent = ok ? "Quantité mise à jour." : "Quantité invalide : indiquez un entier entre 0 et le stock disponible, au maximum 99.";
+    message.textContent = ok ? t("panier-quantite-ok") : t("panier-quantite-erreur");
     const nouveau = document.getElementById(`quantite-${id}`);
     if (nouveau) nouveau.focus();
     else titre.focus();
@@ -70,7 +71,7 @@ export const initialiserPanier = () => {
     if (!bouton || !liste.contains(bouton)) return;
     supprimer(bouton.dataset.supprimer);
     afficherPanier();
-    message.textContent = "Produit supprimé du panier.";
+    message.textContent = t("panier-supprime");
     titre.focus();
   });
   afficherPanier();

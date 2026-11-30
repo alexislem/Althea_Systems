@@ -21,6 +21,10 @@ export const chargerProduits = async () => {
 
   try {
     reponse = await fetch("data/produits.json");
+    // Live Server expose public/ comme un dossier, tandis que Vite le sert à la racine.
+    if (reponse.status === 404 && !import.meta.env) {
+      reponse = await fetch("public/data/produits.json");
+    }
   } catch {
     throw echec("reseau", "Impossible de contacter le serveur.");
   }
@@ -52,6 +56,7 @@ export const chargerProduits = async () => {
     thermometre: "thermometre.jpg",
     otoscope: "otoscope.jpg",
     poignet: "tensiometre-poignet.jpg",
+    brassard: "tensiometre-brassard-800.jpg",
     gants: "categorie-hygiene.jpg"
   };
   const valides = donnees.filter(produitValide).map((p) => ({

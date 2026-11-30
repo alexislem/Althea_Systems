@@ -6,10 +6,12 @@ Maquette pédagogique de vente de matériel médical, développée en HTML, CSS 
 
 ## Lancer le projet
 
-Depuis la racine du projet, avec Node.js et npm installés :
+Prérequis : Git, Node.js 20.19+ ou 22.12+ et npm. Pour récupérer la branche et lancer le projet :
 
 ```bash
-npm ci
+git clone --branch Branch-Aymen_aitsaid https://github.com/alexislem/Althea_Systems.git
+cd Althea_Systems
+npm install
 npm run dev
 ```
 

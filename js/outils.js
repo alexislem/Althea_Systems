@@ -1,4 +1,7 @@
-export const formaterPrix = (prix) => `${prix.toFixed(2).replace(".", ",")} €`;
+import { localeCourante } from "./langue.js";
+
+export const formaterPrix = (prix, locale = localeCourante()) =>
+  new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }).format(prix);
 
 export const attendre = (fonction, delai = 200) => {
   let minuterie;

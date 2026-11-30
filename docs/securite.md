@@ -71,3 +71,9 @@ La CSP n’a pas été affaiblie : aucun `unsafe-inline`, aucun gestionnaire d�
 Ces protections sont côté navigateur : elles ne remplacent pas une validation serveur ni le recalcul
 du prix et du stock avant une véritable commande. Les avis livrés sont fictifs et signalés comme tels.
 Les tests détaillés et leurs limites sont dans [tests-js.md](tests-js.md).
+
+## Formulaires et stockage — Jour 4
+
+La validation dans le navigateur aide à corriger les champs. Le serveur devra vérifier les données et authentifier la personne lors d’une vraie connexion.
+La simulation de connexion efface le mot de passe. Le stockage local du site contient uniquement le panier (`althea-panier`) et le choix de langue (`althea-langue`).
+Les mots de passe, coordonnées personnelles et données bancaires doivent rester hors du stockage local.

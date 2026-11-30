@@ -1,4 +1,4 @@
-const NOM_VALIDE = /^[\p{L}][\p{L}\p{M}\s'-]*$/u;
+const NOM_VALIDE = /^[\p{L}][\p{L}\p{M} '’-]*$/u;
 
 export const verifierNom = (valeur) => {
   const texte = String(valeur ?? "").trim();

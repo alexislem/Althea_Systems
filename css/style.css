@@ -246,6 +246,21 @@ article {
   margin-top: var(--espace-petit);
 }
 
+.menu li,
+.langues > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.langues a[aria-current="true"] {
+  text-decoration-thickness: .15em;
+}
+
+html[dir="rtl"] input:is([type="email"], [type="password"]) {
+  direction: ltr;
+  text-align: right;
+}
+
 .pied {
   display: none;
 }
@@ -1044,6 +1059,9 @@ select {
 
 .formulaire [aria-invalid="true"] { outline: 2px solid var(--couleur-alerte); }
 .formulaire [aria-invalid="true"] ~ .erreur { display: block; }
+#regles-mdp { margin-block-start: var(--espace-petit); }
+.regle-ok { color: var(--couleur-primaire); }
+.regle-manque { color: var(--couleur-alerte); }
 .resume-erreurs {
   padding: var(--espace);
   border-inline-start: 4px solid var(--couleur-alerte);

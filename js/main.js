@@ -12,7 +12,7 @@ import { initialiserPanier, afficherPanier } from "./vue-panier.js";
 
 import { montrerChargement, montrerErreurDonnees } from "./chargement.js";
 
-import { initialiserLangue } from "./langue.js";
+import { actualiserLiensLangues, initialiserLangue, tn } from "./langue.js";
 import { initialiserConnexion, initialiserInscription } from "./formulaires.js";
 
 await initialiserLangue();
@@ -47,7 +47,7 @@ const demarrer = async () => {
     const rafraichir = () => {
       const selection = disponible.checked ? produits.filter((p) => p.stock > 0) : produits;
       afficherCatalogue(liste, trierPar(selection, tri.value));
-      nombre.textContent = `${selection.length} produit${selection.length === 1 ? "" : "s"}`;
+      nombre.textContent = tn("produits", selection.length);
     };
     const changer = () => {
       const url = new URL(location.href);
@@ -55,6 +55,7 @@ const demarrer = async () => {
       if (disponible.checked) url.searchParams.set("disponible", "1");
       else url.searchParams.delete("disponible");
       history.replaceState(null, "", url);
+      actualiserLiensLangues();
       rafraichir();
     };
     disponible.addEventListener("change", changer);
@@ -98,10 +99,11 @@ const demarrer = async () => {
     mettreAJourIcone();
     afficherPanier();
   });
-  if ((import.meta.env?.DEV ?? true) && parametres.has("tests")) {
-    const { lancerTests, lancerTestsJour4 } = await import("./tests.js");
+  if (import.meta.env?.DEV && parametres.has("tests")) {
+    const { lancerTests, lancerTestsJour4, lancerTestsFormulaires } = await import("./tests.js");
     lancerTests();
     lancerTestsJour4();
+    lancerTestsFormulaires();
   }
 };
 

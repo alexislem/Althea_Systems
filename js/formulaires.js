@@ -66,7 +66,13 @@ const mettreAJourRegles = (champ) => {
     const estOk = !manquantes.has(item.dataset.regle);
     item.classList.toggle("regle-ok", estOk);
     item.classList.toggle("regle-manque", !estOk);
-    item.textContent = `${t(`regle-${item.dataset.regle}`)} ${t(estOk ? "regle-ok" : "regle-manque")}`;
+    const symbole = document.createElement("span");
+    symbole.setAttribute("aria-hidden", "true");
+    symbole.textContent = estOk ? "✓ " : "✗ ";
+    const statut = document.createElement("span");
+    statut.className = "visually-hidden";
+    statut.textContent = t(estOk ? "regle-ok" : "regle-manque");
+    item.replaceChildren(symbole, t(`regle-${item.dataset.regle}`), statut);
   });
 };
 
