@@ -397,7 +397,7 @@ main h2 {
    H. Adaptation aux écrans plus larges
    ------------------------------------------ */
 
-@media (min-width: 768px) {
+@media (min-width: 48rem)) {
 
   /* Contenu centré sur ordinateur */
   main {
@@ -458,7 +458,7 @@ main h2 {
 
 /* Amélioration de l'en-tête sur ordinateur */
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
 
   .entete {
     display: flex;

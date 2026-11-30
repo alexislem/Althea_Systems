@@ -378,18 +378,21 @@ export const afficherResultats = (criteres) => {
 
   const nombre = resultats.length;
 
-  /* Met à jour le titre avec du texte sécurisé */
-  if (criteres.titre !== "") {
+/* Met à jour le titre dans la langue active */
+if (criteres.titre !== "") {
 
-    titre.textContent =
-      `Résultats pour « ${criteres.titre} » : ` +
-      `${nombre} produit${nombre > 1 ? "s" : ""}`;
+  titre.textContent = t("resultats-pour", {
+    mot: criteres.titre,
+    nombre: tn("produits", nombre)
+  });
 
-  } else {
+} else {
 
-    titre.textContent =
-      `Tous les produits : ${nombre}`;
-  }
+  titre.textContent = t("tous-produits", {
+    nombre: tn("produits", nombre)
+  });
+}
+
 
   /* Affiche ou masque le message aucun résultat */
   aucunResultat.hidden = nombre > 0;
