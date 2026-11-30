@@ -2,6 +2,7 @@ import { produits } from "./produits.js";
 import { trierCatalogue } from "./tri.js";
 import { afficherCatalogue } from "./catalogue.js";
 import { attendre } from "./outils.js";
+import { t, tn } from "./langue.js";
 
 export const normaliser = (texte) => String(texte).normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -98,10 +99,10 @@ export const afficherResultats = (criteres) => {
   const trouves = chercher(produits, criteres);
   afficherCatalogue(liste, trouves);
   const titre = document.querySelector("#titre-resultats");
-  const nombre = `${trouves.length} produit${trouves.length === 1 ? "" : "s"}`;
+  const nombre = tn("produits", trouves.length);
   titre.textContent = normaliser(criteres.titre) === ""
-    ? `Tous les produits : ${nombre}`
-    : `Résultats pour « ${criteres.titre} » : ${nombre}`;
+    ? t("tous-produits", { nombre })
+    : t("resultats-pour", { mot: criteres.titre, nombre });
   document.querySelector("#aucun-resultat").hidden = trouves.length !== 0;
   const duree = performance.now() - debut;
   liste.dataset.dureeRechercheMs = duree.toFixed(2);

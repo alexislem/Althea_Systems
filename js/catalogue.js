@@ -1,4 +1,5 @@
 import { formaterPrix } from "./outils.js";
+import { t } from "./langue.js";
 
 export const creerCarte = (produit) => {
   const { id, nom, prix, stock, image: fichierImage } = produit;
@@ -25,14 +26,14 @@ export const creerCarte = (produit) => {
 
   const stockP = document.createElement("p");
   stockP.className = "stock";
-  stockP.textContent = stock === 0 ? "En rupture de stock" : stock < 5 ? "Stock faible" : "En stock";
+  stockP.textContent = t(stock === 0 ? "rupture" : stock < 5 ? "stock-faible" : "en-stock");
   stockP.classList.toggle("stock-rupture", stock === 0);
 
   const bouton = document.createElement("button");
   bouton.type = "button";
   bouton.dataset.id = id;
   bouton.disabled = stock === 0;
-  bouton.textContent = stock === 0 ? "Indisponible" : "Ajouter au panier";
+  bouton.textContent = t(stock === 0 ? "indisponible" : "ajouter-panier");
   bouton.setAttribute("aria-label", `${bouton.textContent} : ${nom}`);
 
   if (fichierImage) article.append(image);

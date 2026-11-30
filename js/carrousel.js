@@ -7,7 +7,11 @@ export const initialiserCarrousel = () => {
   const pastilles = [...conteneur.querySelectorAll(".pastilles a")];
   const slides = [...zone.children];
   const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
-  const defiler = (sens) => zone.scrollBy({ left: sens * zone.clientWidth, behavior: mouvementReduit.matches ? "instant" : "smooth" });
+  const defiler = (sens) => {
+    const direction = getComputedStyle(zone).direction === "rtl" ? -1 : 1;
+    zone.scrollBy({ left: direction * sens * zone.clientWidth,
+      behavior: mouvementReduit.matches ? "instant" : "smooth" });
+  };
   precedent?.addEventListener("click", () => defiler(-1));
   suivant?.addEventListener("click", () => defiler(1));
   const observer = new IntersectionObserver((entrees) => {
