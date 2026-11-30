@@ -1,5 +1,6 @@
 
 import { compterArticles } from "./panier.js";
+import { tn } from "./langue.js";
 
 /* Met à jour l'indicateur du panier */
 export const mettreAJourIcone = () => {
@@ -18,7 +19,6 @@ export const mettreAJourIcone = () => {
       lien.append(texteCache);
     }
 
-    texteCache.textContent =
-      `(${nombre} article${nombre === 1 ? "" : "s"})`;
+    texteCache.textContent = tn("articles", nombre);
   });
 };

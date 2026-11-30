@@ -38,6 +38,10 @@ import {
   initialiserConnexion
 } from "./formulaires.js";
 
+import { initialiserLangue, tn } from "./langue.js";
+
+/* Charge les traductions avant l'affichage du site */
+await initialiserLangue();
 
 /* Initialise les composants indépendants du catalogue */
 initialiserMenu();
@@ -131,8 +135,7 @@ if (catalogueCharge) {
 
       const nombre = produitsTries.length;
 
-      nombreProduits.textContent =
-        `${nombre} produit${nombre > 1 ? "s" : ""}`;
+      nombreProduits.textContent = tn("produits", nombre);
     };
 
     /* Filtre de disponibilité */
