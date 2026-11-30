@@ -89,7 +89,7 @@ a {
 .evitement {
   position: absolute;
   top: -1000px;
-  left: 1rem;
+  inset-inline-start: 1rem;
   z-index: 10;
   padding: 1rem;
   color: var(--couleur-sur-primaire);
@@ -191,7 +191,7 @@ article {
   content: "";
   position: absolute;
   top: 0.5rem;
-  right: 0;
+  inset-inline-end: 0;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -1040,4 +1040,11 @@ select {
 
 @keyframes rotation-chargement {
   to { transform: rotate(360deg); }
+}
+
+.formulaire [aria-invalid="true"] { outline: 2px solid var(--couleur-alerte); }
+.formulaire [aria-invalid="true"] ~ .erreur { display: block; }
+.resume-erreurs {
+  padding: var(--espace);
+  border-inline-start: 4px solid var(--couleur-alerte);
 }

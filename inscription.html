@@ -66,7 +66,8 @@
         Utilisez des données fictives.
       </p>
 
-      <form class="formulaire" action="inscription.html" method="post">
+      <div class="resume-erreurs" tabindex="-1" role="alert" hidden></div>
+      <form id="form-inscription" class="formulaire" action="inscription.html" method="post">
         <p>
           <label for="prenom">Prénom (obligatoire)</label>
           <input id="prenom" name="prenom" type="text"
@@ -100,34 +101,40 @@
         <p>
           <label for="mdp-inscription">Mot de passe (obligatoire)</label>
           <input id="mdp-inscription" name="motDePasse" type="password"
-            autocomplete="new-password" minlength="12" required
-            aria-describedby="aide-mdp erreur-mdp">
+            autocomplete="new-password" minlength="8" required
+            aria-describedby="aide-mdp regles-mdp erreur-motDePasse">
           <span id="aide-mdp" class="aide">
-            Choisissez un mot de passe d’au moins 12 caractères.
+            Choisissez un mot de passe d’au moins 8 caractères.
           </span>
-          <span id="erreur-mdp" class="erreur">
-            Saisissez au moins 12 caractères.
+          <span id="erreur-motDePasse" class="erreur">
+            Saisissez au moins 8 caractères.
           </span>
         </p>
+        <ul id="regles-mdp">
+          <li data-regle="longueur"></li>
+          <li data-regle="majuscule"></li>
+          <li data-regle="minuscule"></li>
+          <li data-regle="chiffre"></li>
+          <li data-regle="special"></li>
+        </ul>
 
         <p>
           <label for="confirmation">
             Confirmation du mot de passe (obligatoire)
           </label>
           <input id="confirmation" name="confirmation" type="password"
-            autocomplete="new-password" minlength="12" required
+            autocomplete="new-password" minlength="8" required
             aria-describedby="aide-confirmation erreur-confirmation">
           <span id="aide-confirmation" class="aide">
             Répétez le même mot de passe.
           </span>
           <span id="erreur-confirmation" class="erreur">
-            Répétez un mot de passe d’au moins 12 caractères.
+            Répétez un mot de passe d’au moins 8 caractères.
           </span>
         </p>
 
         <p class="aide">
-          La comparaison des deux mots de passe sera ajoutée avec
-          JavaScript et devra aussi être faite par le serveur.
+          Le serveur devra également comparer les deux mots de passe.
         </p>
 
         <p class="case">
@@ -141,6 +148,7 @@
         </p>
 
         <button type="submit">Créer mon compte</button>
+        <p class="message-formulaire" role="status"></p>
       </form>
 
       <p><a href="connexion.html">Déjà un compte ? Se connecter</a></p>

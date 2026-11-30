@@ -12,6 +12,12 @@ import { initialiserPanier, afficherPanier } from "./vue-panier.js";
 
 import { montrerChargement, montrerErreurDonnees } from "./chargement.js";
 
+import { initialiserLangue } from "./langue.js";
+import { initialiserConnexion, initialiserInscription } from "./formulaires.js";
+
+await initialiserLangue();
+initialiserConnexion();
+initialiserInscription();
 initialiserMenu();
 const demarrer = async () => {
   const fin = montrerChargement();
@@ -92,7 +98,7 @@ const demarrer = async () => {
     mettreAJourIcone();
     afficherPanier();
   });
-  if (parametres.has("tests")) {
+  if ((import.meta.env?.DEV ?? true) && parametres.has("tests")) {
     const { lancerTests, lancerTestsJour4 } = await import("./tests.js");
     lancerTests();
     lancerTestsJour4();

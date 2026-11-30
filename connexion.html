@@ -67,7 +67,8 @@
       </p>
 
 
-      <form class="formulaire" action="connexion.html" method="post">
+      <div class="resume-erreurs" tabindex="-1" role="alert" hidden></div>
+      <form id="form-connexion" class="formulaire" action="connexion.html" method="post">
         <p>
           <label for="email-connexion">Adresse e-mail (obligatoire)</label>
           <input id="email-connexion" name="email" type="email"
@@ -82,8 +83,8 @@
           <label for="mdp-connexion">Mot de passe (obligatoire)</label>
           <input id="mdp-connexion" name="motDePasse" type="password"
             autocomplete="current-password" required
-            aria-describedby="erreur-mdp">
-          <span id="erreur-mdp" class="erreur">
+            aria-describedby="erreur-motDePasse">
+          <span id="erreur-motDePasse" class="erreur">
             Saisissez votre mot de passe.
           </span>
         </p>
@@ -93,6 +94,7 @@
         </p>
 
         <button type="submit">Se connecter</button>
+        <p class="message-formulaire" role="status"></p>
       </form>
 
       <p><a href="inscription.html">Créer un compte</a></p>
