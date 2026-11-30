@@ -1,11 +1,70 @@
-export const produits = [
-  { id: "stethoscope", nom: "Stéthoscope double pavillon", prix: 29.90, stock: 14, prioritaire: true, image: "stethoscope.jpg", categorie: "diagnostic", description: "Équipement pour l’auscultation.", caracteristiques: "Double pavillon" },
-  { id: "thermometre", nom: "Thermomètre numérique", prix: 14.90, stock: 3, prioritaire: false, image: "thermometre.jpg", categorie: "diagnostic", description: "Appareil de mesure de la température.", caracteristiques: "Affichage numérique" },
-  { id: "oxymetre", nom: "Oxymètre de pouls", prix: 34.90, stock: 7, prioritaire: true, image: "oxymetre.jpg", categorie: "diagnostic", description: "Appareil de mesure au doigt.", caracteristiques: "Mesure du pouls et de la saturation" },
-  { id: "otoscope", nom: "Otoscope portatif", prix: 79.90, stock: 5, prioritaire: false, image: "otoscope.jpg", categorie: "diagnostic", description: "Équipement d’examen du conduit auditif.", caracteristiques: "Format portatif" },
-  { id: "balance", nom: "Balance numérique", prix: 49.90, stock: 0, prioritaire: false, image: "balance.jpg", categorie: "diagnostic", description: "Appareil de pesée.", caracteristiques: "Affichage numérique" },
-  { id: "tensiometre", nom: "Tensiomètre OMRON M2 Basic", prix: 45.70, stock: 0, prioritaire: true, image: "tensiometre.jpg", categorie: "diagnostic", description: "Le tensiomètre de bras OMRON M2 Basic mesure la pression artérielle et le pouls. Il mémorise la dernière mesure.", caracteristiques: "Brassard 22 à 32 cm, dernière mesure, 4 piles AA, environ 250 g sans piles" },
-  { id: "gants-test", nom: 'Gants nitrile <img src="x" onerror="alert(1)">', prix: 9.90, stock: 20, prioritaire: false, image: "categorie-hygiene.jpg", categorie: "hygiene", description: "Produit de test pédagogique XSS.", caracteristiques: "Nom volontairement piégé, à afficher comme texte" }
-];
+export const produits = [];
+export const produitValide = (p) => {
+  return p !== null
+    && typeof p === "object"
+    && typeof p.id === "string"
+    && /^[a-z0-9-]+$/.test(p.id)
+    && typeof p.nom === "string"
+    && p.nom.trim() !== ""
+    && Number.isFinite(p.prix)
+    && p.prix >= 0
+    && Number.isInteger(p.stock)
+    && p.stock >= 0;
+};
 
-export const trouverProduit = (id) => produits.find((produit) => produit.id === id);
+const echec = (type, message) => {
+  return Object.assign(new Error(message), { type });
+};
+
+export const chargerProduits = async () => {
+  let reponse;
+
+  try {
+    reponse = await fetch("data/produits.json");
+  } catch {
+    throw echec("reseau", "Impossible de contacter le serveur.");
+  }
+
+  if (reponse.status === 404) {
+    throw echec("absent", "Le fichier des produits est introuvable.");
+  }
+
+  if (!reponse.ok) {
+    throw echec("serveur", `Erreur HTTP ${reponse.status}.`);
+  }
+
+  let donnees;
+
+  try {
+    donnees = await reponse.json();
+  } catch {
+    throw echec("format", "Le fichier ne contient pas un JSON valide.");
+  }
+
+  if (!Array.isArray(donnees)) {
+    throw echec("format", "Les produits doivent être dans un tableau.");
+  }
+
+  const images = {
+    "tensiometre-bras": "tensiometre.jpg",
+    oxymetre: "oxymetre.jpg",
+    stethoscope: "stethoscope.jpg",
+    thermometre: "thermometre.jpg",
+    otoscope: "otoscope.jpg",
+    poignet: "tensiometre-poignet.jpg",
+    gants: "categorie-hygiene.jpg"
+  };
+  const valides = donnees.filter(produitValide).map((p) => ({
+    ...p,
+    image: images[p.id] ?? null,
+    description: typeof p.description === "string" ? p.description : "",
+    caracteristiques: Array.isArray(p.caracteristiques)
+      ? p.caracteristiques.filter((c) => typeof c === "string") : [],
+    categorie: typeof p.categorie === "string" ? p.categorie : "",
+    prioritaire: p.prioritaire === true
+  }));
+
+  produits.splice(0, produits.length, ...valides);
+};
+
+export const trouverProduit = (id) => produits.find((produit) => produit.id === (id === "tensiometre" ? "tensiometre-bras" : id));

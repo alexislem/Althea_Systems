@@ -30,7 +30,7 @@ export const charger = () => {
   }
 };
 
-export const panier = charger();
+export const panier = [];
 
 const sauvegarder = () => {
   try {
@@ -78,3 +78,7 @@ export const calculerTotal = () => panier.reduce((somme, { id, quantite }) => {
 }, 0) / 100;
 
 export const recharger = () => panier.splice(0, panier.length, ...charger());
+
+export const initialiserPanier = () => {
+  recharger();
+};

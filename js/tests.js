@@ -1,6 +1,6 @@
 import { formaterPrix } from "./outils.js";
 import { trierCatalogue, trierPar } from "./tri.js";
-import { normaliser, filtrerProduits } from "./recherche.js";
+import { normaliser, filtrerProduits, lireCriteres, distance, correspondance, chercher } from "./recherche.js";
 
 export const lancerTests = () => {
   const liste = [
@@ -26,5 +26,34 @@ export const lancerTests = () => {
   essais.forEach(([nom, ok]) => console.assert(ok, `Échec : ${nom}`));
   const reussis = essais.filter(([, ok]) => ok).length;
   console.log(`Tests : ${reussis} / ${essais.length} réussis`);
+  return { reussis, total: essais.length, essais };
+};
+
+export const lancerTestsJour4 = () => {
+  const criteres = (texte) => lireCriteres(new URLSearchParams(texte));
+  const exemples = [
+    { id: "milieu", nom: "Un xoto", prix: 10, stock: 2 },
+    { id: "debut", nom: "Otoscope portatif", prix: 10, stock: 2 },
+    { id: "exact", nom: "Oto", prix: 10, stock: 2 },
+    { id: "absent", nom: "Balance", prix: 10, stock: 2 }
+  ];
+  const essais = [
+    ["catégorie inconnue ignorée", criteres("categorie[]=pirate").categories.length === 0],
+    ["prix abc ignoré", criteres("prixMax=abc").prixMax === Infinity],
+    ["ordre inconnu", criteres("ordre=pirate").ordre === "asc"],
+    ["distance d'une lettre", distance("stetoscope", "stethoscope") === 1],
+    ["rang exact sur un mot", correspondance("Otoscope à LED", "otoscope") === 1],
+    ["rang début", correspondance("Oxymètre au doigt", "oxy") === 2],
+    ["rang contenu", correspondance("Tensiomètre", "iomet") === 3],
+    ["rang vide", correspondance("Otoscope", "") === 4],
+    ["rang absent", correspondance("Balance", "otoscope") === 0],
+    ["ordre complet", chercher(exemples, { titre: "oto" }).map((p) => p.id).join() === "exact,debut,milieu"],
+    ["copie de recherche", exemples[0].id === "milieu"],
+    ["description filtrée", chercher([{ nom: "A", description: "Écran lumineux", prix: 1, stock: 1 }], { description: "ecran" }).length === 1],
+    ["prix et disponibilité", chercher([{ nom: "A", prix: 20, stock: 1 }, { nom: "B", prix: 80, stock: 1 }, { nom: "C", prix: 10, stock: 0 }], { prixMax: 50, dispo: true }).length === 1]
+  ];
+  essais.forEach(([nom, ok]) => console.assert(ok, `Échec Jour 4 : ${nom}`));
+  const reussis = essais.filter(([, ok]) => ok).length;
+  console.log(`Tests Jour 4 : ${reussis} / ${essais.length} réussis`);
   return { reussis, total: essais.length, essais };
 };

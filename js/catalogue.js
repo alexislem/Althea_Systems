@@ -35,7 +35,8 @@ export const creerCarte = (produit) => {
   bouton.textContent = stock === 0 ? "Indisponible" : "Ajouter au panier";
   bouton.setAttribute("aria-label", `${bouton.textContent} : ${nom}`);
 
-  article.append(image, titre, prixP, stockP, bouton);
+  if (fichierImage) article.append(image);
+  article.append(titre, prixP, stockP, bouton);
   li.append(article);
   return li;
 };

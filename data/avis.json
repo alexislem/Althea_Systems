@@ -1,7 +1,7 @@
 [
-  { "produit": "tensiometre", "auteur": "Camille — exemple pédagogique", "note": 4, "texte": "Les informations de la fiche sont faciles à lire. Avis fictif pour le TP." },
-  { "produit": "tensiometre", "auteur": "Alex — exemple pédagogique", "note": 5, "texte": "La présentation des caractéristiques est claire. Avis fictif pour le TP." },
-  { "produit": "tensiometre", "auteur": "<img src=x onerror=alert(1)>", "note": 3, "texte": "<strong>Test XSS : ceci doit rester du texte.</strong>" },
-  { "produit": "tensiometre", "auteur": "Note incorrecte", "note": 50, "texte": "Cet avis doit être ignoré." },
-  { "produit": "oxymetre", "auteur": "Exemple pédagogique", "note": 4, "texte": "Avis fictif pour tester le filtrage par identifiant du produit." }
+  { "produit": "tensiometre-bras", "auteur": "Dr Camille B.", "note": 5, "texte": "Mesures fiables, brassard confortable. Je l'utilise tous les jours au cabinet." },
+  { "produit": "tensiometre-bras", "auteur": "Infirmier libéral", "note": 4, "texte": "Très bien, mais l'étui pourrait être plus solide." },
+  { "produit": "tensiometre-bras", "auteur": "Pirate <img src=x onerror=alert('XSS')>", "note": 1, "texte": "<b>Avis piégé</b> : ce texte doit s'afficher tel quel, sans gras." },
+  { "produit": "tensiometre-bras", "auteur": "Note trafiquée", "note": 50, "texte": "Cet avis doit être ignoré : la note n'est pas entre 1 et 5." },
+  { "produit": "oxymetre", "auteur": "Maison de santé", "note": 5, "texte": "Lecture rapide, écran lisible." }
 ]

@@ -45,11 +45,11 @@ export const initialiserFiche = () => {
     const galerie = fiche.querySelector(".galerie");
     const li = document.createElement("li");
     const image = document.createElement("img");
-    image.src = `img/${produit.image}`;
+    if (produit.image) image.src = `img/${produit.image}`;
     image.alt = produit.nom;
     image.width = 800;
     image.height = 600;
-    li.append(image);
+    if (produit.image) li.append(image);
     galerie.replaceChildren(li);
     const description = fiche.querySelector(".fiche-description");
     const titre = document.createElement("h2");
@@ -57,7 +57,8 @@ export const initialiserFiche = () => {
     const texte = document.createElement("p");
     texte.textContent = produit.description;
     const details = document.createElement("p");
-    details.textContent = produit.caracteristiques;
+    details.textContent = Array.isArray(produit.caracteristiques)
+      ? produit.caracteristiques.join(" · ") : produit.caracteristiques;
     description.replaceChildren(titre, texte, details);
   }
 

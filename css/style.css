@@ -1001,3 +1001,43 @@ select {
     display: none !important;
   }
 }
+
+.etat-chargement,
+.alerte-site {
+  width: min(100% - 2rem, 70rem);
+  margin: var(--espace) auto;
+  padding: var(--espace);
+  color: var(--couleur-texte);
+  background: var(--couleur-surface);
+  border-radius: var(--rayon);
+}
+
+.etat-chargement::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-inline-end: var(--espace-petit);
+  border: 3px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.alerte-site {
+  border: 2px solid var(--couleur-alerte);
+}
+
+.alerte-site button {
+  margin-top: var(--espace);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .etat-chargement::before {
+    animation: rotation-chargement 1s linear infinite;
+  }
+}
+
+@keyframes rotation-chargement {
+  to { transform: rotate(360deg); }
+}

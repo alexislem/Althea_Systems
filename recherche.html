@@ -69,7 +69,7 @@
           <h2>Filtres</h2>
 
           <p>
-            <label for="f-nom">Nom du produit</label>
+            <label for="f-nom">Titre du produit</label>
             <input id="f-nom" name="q" type="search">
           </p>
           <p>
@@ -99,6 +99,11 @@
               <label for="c-diagnostic">Diagnostic</label>
             </p>
             <p class="case">
+              <input id="c-consommables" name="categorie[]"
+                type="checkbox" value="consommables">
+              <label for="c-consommables">Consommables</label>
+            </p>
+            <p class="case">
               <input id="c-soins" name="categorie[]"
                 type="checkbox" value="soins">
               <label for="c-soins">Soins</label>
@@ -124,9 +129,18 @@
           <p>
             <label for="tri">Trier par</label>
             <select id="tri" name="tri">
-              <option value="recommande">Recommandé</option>
-              <option value="prix-croissant">Prix croissant</option>
-              <option value="prix-decroissant">Prix décroissant</option>
+              <option value="pertinence">Pertinence</option>
+              <option value="prix">Prix</option>
+              <option value="nouveaute">Nouveauté</option>
+              <option value="disponibilite">Disponibilité</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="ordre">Ordre</label>
+            <select id="ordre" name="ordre">
+              <option value="asc">Croissant</option>
+              <option value="desc">Décroissant</option>
             </select>
           </p>
 
