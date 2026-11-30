@@ -10,6 +10,15 @@ import {
   correspondance
 } from "./recherche.js";
 import { creerCarte } from "./catalogue.js";
+import {
+  verifierNom,
+  verifierEmail,
+  verifierMotDePasse,
+  reglesManquantes,
+  verifierInscription,
+  verifierConnexion
+} from "./validation.js";
+
 
 /* Exécute les tests du catalogue, du tri et de la recherche */
 export const lancerTests = () => {
@@ -209,6 +218,95 @@ const triDisponibilite = chercher(
   )
 );
 
+
+/* Vérifie que localStorage ne contient que les données autorisées */
+const verifierStockage = () => {
+
+  try {
+
+    const clesAutorisees = new Set([
+      "althea-panier",
+      "althea-langue"
+    ]);
+
+    // Vérifie toutes les clés du stockage
+    for (let i = 0; i < localStorage.length; i++) {
+
+      const cle = localStorage.key(i);
+
+      if (!clesAutorisees.has(cle)) {
+        return false;
+      }
+    }
+
+    // Vérifie le contenu du panier
+    const panierSauvegarde = localStorage.getItem(
+      "althea-panier"
+    );
+
+    if (panierSauvegarde !== null) {
+
+      const lignes = JSON.parse(panierSauvegarde);
+
+      if (!Array.isArray(lignes)) {
+        return false;
+      }
+
+      const lignesValides = lignes.every((ligne) => {
+
+        if (
+          !ligne ||
+          typeof ligne !== "object" ||
+          Array.isArray(ligne)
+        ) {
+          return false;
+        }
+
+        // Autorise uniquement id et quantite
+        const cles = Object.keys(ligne).sort();
+
+        if (
+          cles.length !== 2 ||
+          cles[0] !== "id" ||
+          cles[1] !== "quantite"
+        ) {
+          return false;
+        }
+
+        return (
+          typeof ligne.id === "string" &&
+          /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(ligne.id) &&
+          Number.isInteger(ligne.quantite) &&
+          ligne.quantite >= 1 &&
+          ligne.quantite <= 99
+        );
+      });
+
+      if (!lignesValides) {
+        return false;
+      }
+    }
+
+    // La langue doit être une valeur connue
+    const langue = localStorage.getItem(
+      "althea-langue"
+    );
+
+    if (
+      langue !== null &&
+      !["fr", "en", "ar"].includes(langue)
+    ) {
+      return false;
+    }
+
+    return true;
+
+  } catch {
+    return false;
+  }
+};
+
+
   const essais = [
 
     // Test 1 : prix décimal
@@ -384,6 +482,48 @@ const triDisponibilite = chercher(
   "Tri par disponibilité",
   triDisponibilite.map((p) => p.id).join(",") ===
     "ancien,nouveau,cher"
+],
+
+// Test 25 : nom avec apostrophe
+[
+  "Nom N’Diaye accepté",
+  verifierNom("N’Diaye") === null
+],
+
+// Test 26 : nom contenant uniquement des chiffres
+[
+  "Nom numérique refusé",
+  verifierNom("12345") === "erreur-nom"
+],
+
+// Test 27 : e-mail sans arobase
+[
+  "E-mail sans @ refusé",
+  verifierEmail("testgmail.com") === "erreur-email"
+],
+
+// Test 28 : mot de passe trop court
+[
+  "Mot de passe de 7 caractères refusé",
+  reglesManquantes("Abcde1!").includes("regle-longueur")
+],
+
+// Test 29 : mot de passe sans majuscule ni caractère spécial
+[
+  "Mot de passe abcdefg1 refusé",
+  verifierMotDePasse("abcdefg1") === "erreur-mdp"
+],
+
+// Test 30 : mot de passe valide
+[
+  "Mot de passe Abcdef1! accepté",
+  verifierMotDePasse("Abcdef1!") === null
+],
+
+// Test 31 : seules les données autorisées sont stockées
+[
+  "Stockage local sans données sensibles",
+  verifierStockage()
 ]
 
   ];

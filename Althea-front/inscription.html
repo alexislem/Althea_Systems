@@ -133,6 +133,14 @@
           action="inscription.html"
           method="post">
 
+
+<!-- Résumé des erreurs accessible au clavier -->
+<div class="resume-erreurs"
+     tabindex="-1"
+     hidden>
+</div>
+
+
       <div class="champ">
 
         <label for="inscription-prenom">
@@ -196,30 +204,62 @@
 
       </div>
 
-      <div class="champ">
+      
+<!-- Mot de passe et règles de sécurité -->
+<div class="champ">
 
-        <label for="inscription-mdp">
-          Mot de passe (obligatoire)
-        </label>
+  <label for="inscription-mdp">
+    Mot de passe (obligatoire)
+  </label>
 
-        <input
-          id="inscription-mdp"
-          name="motDePasse"
-          type="password"
-          autocomplete="new-password"
-          minlength="12"
-          required
-          aria-describedby="aide-mdp erreur-inscription-mdp">
+  <input
+    id="inscription-mdp"
+    name="motDePasse"
+    type="password"
+    autocomplete="new-password"
+    minlength="8"
+    required
+    aria-describedby="regles-mdp erreur-inscription-mdp">
 
-        <span class="aide" id="aide-mdp">
-          Votre mot de passe doit contenir au moins 12 caractères.
-        </span>
+  <!-- Règles du mot de passe -->
+  <ul id="regles-mdp"
+      class="regles"
+      aria-label="Règles du mot de passe">
 
-        <span class="erreur" id="erreur-inscription-mdp">
-          Le mot de passe doit contenir au moins 12 caractères.
-        </span>
+    <li data-regle="regle-longueur">
+      8 caractères minimum
+      <span class="visually-hidden">manquant</span>
+    </li>
 
-      </div>
+    <li data-regle="regle-majuscule">
+      Une majuscule
+      <span class="visually-hidden">manquant</span>
+    </li>
+
+    <li data-regle="regle-minuscule">
+      Une minuscule
+      <span class="visually-hidden">manquant</span>
+    </li>
+
+    <li data-regle="regle-chiffre">
+      Un chiffre
+      <span class="visually-hidden">manquant</span>
+    </li>
+
+    <li data-regle="regle-special">
+      Un caractère spécial
+      <span class="visually-hidden">manquant</span>
+    </li>
+
+  </ul>
+
+  <!-- Message d'erreur après validation -->
+  <span class="erreur"
+        id="erreur-inscription-mdp">
+  </span>
+
+</div>
+
 
       <div class="champ">
 
@@ -232,7 +272,7 @@
           name="confirmationMotDePasse"
           type="password"
           autocomplete="new-password"
-          minlength="12"
+          minlength="8"
           required
           aria-describedby="erreur-confirmation-mdp">
 
@@ -267,6 +307,12 @@
         </span>
 
       </div>
+
+      <p id="etat-inscription"
+        class="etat-formulaire"
+        role="status"
+        hidden>
+      </p>
 
       <button type="submit">
         Créer mon compte

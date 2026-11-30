@@ -1374,16 +1374,23 @@ main > h1 {
   font-size: var(--taille-petite);
 }
 
-/* Bordure rouge lorsqu'une saisie est incorrecte */
-.formulaire .champ input:user-invalid {
+/* Bordure des champs incorrects */
+.formulaire .champ input[aria-invalid="true"] {
   border: 2px solid var(--couleur-alerte);
 }
 
-/* Affichage des erreurs après une saisie incorrecte */
-.formulaire .champ:has(input:user-invalid) .erreur,
-.formulaire .acceptation:has(input:user-invalid) .erreur {
+/* Mise en évidence des CGU non acceptées */
+.formulaire .acceptation input[aria-invalid="true"] {
+  outline: 2px solid var(--couleur-alerte);
+  outline-offset: 3px;
+}
+
+/* Affiche les messages associés aux champs incorrects */
+.formulaire .champ:has(input[aria-invalid="true"]) .erreur,
+.formulaire .acceptation:has(input[aria-invalid="true"]) .erreur {
   display: block;
 }
+
 
 /* Organisation de la case d'acceptation des CGU */
 .formulaire .acceptation {
@@ -1807,4 +1814,100 @@ main > h1 {
 .alerte-site button:focus-visible {
   outline: 3px solid var(--couleur-primaire);
   outline-offset: 3px;
+}
+
+
+/* Résumé des erreurs du formulaire */
+.formulaire .resume-erreurs {
+  padding: var(--espace);
+  border: 2px solid var(--couleur-alerte);
+  border-radius: var(--arrondi);
+  color: var(--couleur-texte);
+  background-color: var(--couleur-surface);
+}
+
+/* Espacement des liens du résumé */
+.formulaire .resume-erreurs ul {
+  margin-block: var(--espace) 0;
+  padding-inline-start: 1.5rem;
+}
+
+.formulaire .resume-erreurs li {
+  margin-block: 0.5rem;
+}
+
+.formulaire .resume-erreurs a {
+  color: var(--couleur-primaire);
+  text-decoration: underline;
+}
+
+/* Cache les messages inactifs */
+.formulaire .resume-erreurs[hidden],
+.formulaire .etat-formulaire[hidden] {
+  display: none;
+}
+
+/* Confirmation lorsque les informations sont valides */
+.formulaire .etat-formulaire {
+  padding: var(--espace);
+  border: 1px solid var(--couleur-primaire);
+  border-radius: var(--arrondi);
+  color: var(--couleur-texte);
+}
+
+
+/* Liste des règles du mot de passe */
+.formulaire .regles {
+  list-style: none;
+  margin-block: 0.5rem;
+  padding-inline-start: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Apparence des règles */
+.formulaire .regles li {
+  color: var(--couleur-texte);
+  font-size: var(--taille-petite);
+}
+
+/* Croix pour les règles non respectées */
+.formulaire .regles li::before {
+  content: "✗";
+  color: var(--couleur-alerte);
+  font-weight: bold;
+  margin-inline-end: 0.5rem;
+}
+
+/* Coche pour les règles respectées */
+.formulaire .regles li.ok::before {
+  content: "✓";
+  color: var(--couleur-primaire);
+}
+
+/* Le focus du mot de passe reste visible */
+.formulaire #inscription-mdp:focus-visible {
+  outline: 3px solid var(--couleur-primaire);
+  outline-offset: 3px;
+}
+
+
+/* Message d'échec de connexion */
+.formulaire .message-connexion {
+  padding: var(--espace);
+  border: 2px solid var(--couleur-alerte);
+  border-radius: var(--arrondi);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+}
+
+/* Masque le message avant un échec */
+.formulaire .message-connexion[hidden] {
+  display: none;
+}
+
+/* Bouton bloqué pendant la simulation */
+.formulaire button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }

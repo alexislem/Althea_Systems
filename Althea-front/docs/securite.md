@@ -125,3 +125,74 @@ Règles conservées dans le projet :
 Résultat attendu : le nom complet est visible
 et aucun JavaScript provenant du nom ne s'exécute.
 
+## Sécurité des formulaires — Jour 4
+
+### Limites de la validation côté navigateur
+
+Les formulaires de connexion et d'inscription
+utilisent des fonctions JavaScript pour vérifier
+les informations saisies.
+
+Cette validation améliore l'expérience utilisateur,
+mais ne constitue pas une protection suffisante.
+
+Un utilisateur peut modifier le HTML, retirer
+les attributs required et novalidate ou désactiver
+JavaScript.
+
+Un véritable serveur devra donc vérifier à nouveau
+toutes les données reçues.
+
+### Simulation de connexion
+
+La connexion est simulée avec une attente de 600 ms.
+
+Pendant cette attente, le bouton d'envoi est désactivé
+pour éviter les doubles soumissions.
+
+La simulation retourne toujours un échec.
+
+Le message affiché est :
+
+"E-mail ou mot de passe incorrect."
+
+Il ne précise pas si l'adresse e-mail existe,
+afin de ne pas faciliter l'identification des comptes.
+
+Le champ du mot de passe est vidé après l'échec.
+
+Aucun compte réel n'est consulté.
+
+### Données conservées dans le navigateur
+
+Seules les données suivantes sont autorisées
+dans localStorage :
+
+- althea-panier : identifiants et quantités des produits.
+- althea-langue : préférence de langue (Jour 4).
+
+Les informations suivantes ne doivent jamais être
+enregistrées dans localStorage :
+
+- Mots de passe
+- Numéros de carte bancaire
+- Codes de sécurité
+- Données personnelles sensibles
+- Jetons d'authentification sensibles
+- Secrets ou clés privées
+
+Un test automatique vérifie les clés autorisées
+et la structure des données sauvegardées.
+
+### Limites du stockage local
+
+localStorage est accessible aux scripts du site
+et peut être consulté depuis les outils de
+développement du navigateur.
+
+Il ne doit donc pas être utilisé pour conserver
+des secrets.
+
+La sécurité d'une application commerciale nécessite
+une authentification côté serveur et des échanges HTTPS.
+
