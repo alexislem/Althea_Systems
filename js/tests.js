@@ -1,6 +1,6 @@
 import { formaterPrix } from "./outils.js";
 import { trierCatalogue, trierPar } from "./tri.js";
-import { normaliser, filtrerProduits, lireCriteres, distance, correspondance, chercher } from "./recherche.js";
+import { normaliser, filtrerProduits, lireCriteres, distance, correspondance, chercher, trierResultats } from "./recherche.js";
 
 export const lancerTests = () => {
   const liste = [
@@ -32,7 +32,7 @@ export const lancerTests = () => {
 export const lancerTestsJour4 = () => {
   const criteres = (texte) => lireCriteres(new URLSearchParams(texte));
   const exemples = [
-    { id: "milieu", nom: "Un xoto", prix: 10, stock: 2 },
+    { id: "milieu", nom: "Un xxoto", prix: 10, stock: 2 },
     { id: "debut", nom: "Otoscope portatif", prix: 10, stock: 2 },
     { id: "exact", nom: "Oto", prix: 10, stock: 2 },
     { id: "absent", nom: "Balance", prix: 10, stock: 2 }
@@ -43,8 +43,8 @@ export const lancerTestsJour4 = () => {
     ["ordre inconnu", criteres("ordre=pirate").ordre === "asc"],
     ["distance d'une lettre", distance("stetoscope", "stethoscope") === 1],
     ["rang exact sur un mot", correspondance("Otoscope à LED", "otoscope") === 1],
-    ["rang début", correspondance("Oxymètre au doigt", "oxy") === 2],
-    ["rang contenu", correspondance("Tensiomètre", "iomet") === 3],
+    ["rang début", correspondance("Oxymètre au doigt", "oxy") === 3],
+    ["rang contenu", correspondance("Tensiomètre", "iomet") === 4],
     ["rang vide", correspondance("Otoscope", "") === 4],
     ["rang absent", correspondance("Balance", "otoscope") === 0],
     ["ordre complet", chercher(exemples, { titre: "oto" }).map((p) => p.id).join() === "exact,debut,milieu"],
@@ -52,6 +52,22 @@ export const lancerTestsJour4 = () => {
     ["description filtrée", chercher([{ nom: "A", description: "Écran lumineux", prix: 1, stock: 1 }], { description: "ecran" }).length === 1],
     ["prix et disponibilité", chercher([{ nom: "A", prix: 20, stock: 1 }, { nom: "B", prix: 80, stock: 1 }, { nom: "C", prix: 10, stock: 0 }], { prixMax: 50, dispo: true }).length === 1]
   ];
+  const lampes = ["Superlampe", "Lampeur", "Lampes", "Lampe"].map((nom, index) => ({
+    id: `lampe-${index}`, nom, prix: index + 1, stock: 1,
+    dateAjout: `2026-01-0${index + 1}`
+  }));
+  const pertinents = chercher(lampes, { titre: "lampe" });
+  essais.push(
+    ["rang un caractère", correspondance("Lampes", "Lampe") === 2],
+    ["quatre rangs dans l'ordre", pertinents.map((p) => p.nom).join() === "Lampe,Lampes,Lampeur,Superlampe"],
+    ["pertinence jamais inversée", chercher(lampes, { titre: "lampe", tri: "pertinence", ordre: "desc" }).map((p) => p.nom).join() === "Lampe,Lampes,Lampeur,Superlampe"],
+    ["prix décroissants", trierResultats(lampes, { tri: "prix", ordre: "desc" }).map((p) => p.prix).join() === "4,3,2,1"],
+    ["prix croissants", trierResultats(lampes, { tri: "prix", ordre: "asc" }).map((p) => p.prix).join() === "1,2,3,4"],
+    ["nouveauté décroissante", trierResultats(lampes, { tri: "nouveaute", ordre: "desc" })[0].dateAjout === "2026-01-04"],
+    ["nouveauté croissante", trierResultats(lampes, { tri: "nouveaute", ordre: "asc" })[0].dateAjout === "2026-01-01"],
+    ["disponibles d'abord", trierResultats([{ stock: 0 }, { stock: 1 }], { tri: "disponibilite", ordre: "asc" })[0].stock === 1],
+    ["disponibilité inversée", trierResultats([{ stock: 1 }, { stock: 0 }], { tri: "disponibilite", ordre: "desc" })[0].stock === 0]
+  );
   essais.forEach(([nom, ok]) => console.assert(ok, `Échec Jour 4 : ${nom}`));
   const reussis = essais.filter(([, ok]) => ok).length;
   console.log(`Tests Jour 4 : ${reussis} / ${essais.length} réussis`);
